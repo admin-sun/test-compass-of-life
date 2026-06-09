@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人生の羅針盤 | 思想と実践</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── ベース ── */
+    body { font-family: 'Noto Sans JP', sans-serif; background-color: #fdfcf9; }
+    h1, h2, h3, h4, .serif { font-family: 'Noto Serif JP', serif; }
+    .text-justify { text-align: justify; text-justify: inter-ideograph; }
+
+    /* ── モーダル内 Markdown レンダリング ── */
+    #modalContent h1 { font-size: 1.6rem; font-weight: 700; margin: 2rem 0 1rem; font-family: 'Noto Serif JP', serif; }
+    #modalContent h2 { font-size: 1.3rem; font-weight: 700; margin: 1.8rem 0 0.8rem; font-family: 'Noto Serif JP', serif; border-bottom: 1px solid #d1d5db; padding-bottom: 0.3rem; }
+    #modalContent h3 { font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 0.6rem; font-family: 'Noto Serif JP', serif; }
+    #modalContent p  { margin: 0 0 1.2rem; line-height: 1.9; }
+    #modalContent ul, #modalContent ol { margin: 0 0 1.2rem 1.5rem; line-height: 1.9; }
+    #modalContent li { margin-bottom: 0.3rem; }
+    #modalContent blockquote { border-left: 3px solid #9ca3af; padding-left: 1rem; color: #6b7280; font-style: italic; margin: 1.2rem 0; }
+    #modalContent code { background: #f3f4f6; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.9em; font-family: monospace; }
+    #modalContent pre  { background: #1f2937; color: #f9fafb; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1.2rem 0; }
+    #modalContent pre code { background: none; padding: 0; color: inherit; }
+    #modalContent a { color: #374151; text-decoration: underline; }
+    #modalContent strong { font-weight: 700; }
+    #modalContent hr { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+
+    /* ── ローディングアニメーション ── */
+    @keyframes shimmer {
+      0%   { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+      background-size: 400px 100%;
+      animation: shimmer 1.4s ease infinite;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="text-gray-800 leading-relaxed">
+
+  <!-- ナビゲーションバー -->
+  <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-xl serif font-bold tracking-wide hover:text-gray-500 transition">人生の羅針盤</a>
+      <div class="hidden md:flex space-x-8 text-sm font-medium serif">
+        <a href="#origin" class="hover:text-gray-500 transition">思考の原点</a>
+        <a href="#fields" class="hover:text-gray-500 transition">探究領域</a>
+        <a href="#analysis" class="hover:text-gray-500 transition">論考と分析</a>
+        <a href="#contact" class="hover:text-gray-500 transition">対話・参画</a>
+      </div>
+      <!-- モバイルメニューボタン -->
+      <button id="menuToggle" class="md:hidden p-2 rounded hover:bg-gray-100 transition" aria-label="メニューを開く">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- モバイルメニュー -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 bg-white/95 px-6 py-4 flex flex-col gap-4 text-sm serif">
+      <a href="#origin" class="hover:text-gray-500 transition">思考の原点</a>
+      <a href="#fields" class="hover:text-gray-500 transition">探究領域</a>
+      <a href="#analysis" class="hover:text-gray-500 transition">論考と分析</a>
+      <a href="#contact" class="hover:text-gray-500 transition">対話・参画</a>
+    </div>
+  </nav>
+
+  <!-- ヒーローヘッダー -->
+  <header class="pt-32 pb-20 px-6 text-center">
+    <h2 class="text-4xl md:text-5xl serif mb-6 tracking-wide leading-normal">人生の羅針盤</h2>
+    <p class="max-w-2xl mx-auto text-lg text-gray-600 serif leading-relaxed">
+      次世代の教育を見据え、歴史、科学、政治、哲学を深淵に探究する。
+    </p>
+  </header>
+
+  <!-- 思考の原点セクション -->
+  <section id="origin" class="max-w-4xl mx-auto px-6 py-20">
+    <div class="flex flex-col md:flex-row gap-12 items-start">
+      <div class="md:w-2/5">
+        <h3 class="text-2xl serif mb-4">思考の原点</h3>
+        <p class="serif text-xl italic text-gray-700 leading-relaxed">
+          「人生の意味」から逆算する、<br>
+          これからの国家と個人のあり方。
+        </p>
+      </div>
+      <div class="md:w-3/5 text-justify space-y-5 text-gray-700 leading-loose">
+        <p>私たちは今、大きな時代の転換点に立っています。科学技術の急速な発展は、これまでの社会のあり方を根底から覆し、歴史的な外交戦略の均衡は日々変化しています。</p>
+        <p>本HPは、単なる情報の集積ではなく、生きる目的や人生の本質を問い直すための「思想の実験場」です。富や技術が加速する中で、私たちは何を次世代に手渡すべきなのか。</p>
+        <p>それは、目先の利益を追求することではなく、国家と個人の幸福が両立する持続可能な未来を築くための、真に「豊かなる生」のあり方を問い続けることにあります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 探究領域セクション -->
+  <section id="fields" class="bg-gray-100 py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h3 class="text-2xl serif mb-12 text-center">探究領域</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+          <h4 class="text-xl serif mt-3 mb-4">科学技術 / テクノロジー</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">核融合、量子力学、半導体など日本を中心に世界の科学技術を扱う。AI・AGI・ASIが発展しフィジカルAIが台頭する中で、人間のすべきことの本質まで遡る。</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+          <h4 class="text-xl serif mt-3 mb-4">歴史 / 外交 / 国際政治</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">過去の歴史をもとに世界の国々はどのような形に収まるべきか、その中で日本が取るべき立ち位置は何かということを考える。</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+          <h4 class="text-xl serif mt-3 mb-4">政治 / 経済</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">日本国内の政治に着目しながら、GDP・PB・国際収支といった概念の起源にまで遡り、現代経済を世界レベルで考える。</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition">
+          <h4 class="text-xl serif mt-3 mb-4">哲学 / 宗教</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">ユダヤ教・キリスト教・イスラム教の経典とその成り立ちを読み解き、世界情勢との密接な連関を世界的視野から考察する。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 論考と分析セクション -->
+  <section id="analysis" class="py-20 px-6 max-w-4xl mx-auto">
+    <h3 class="text-2xl serif mb-12 text-center">論考と分析</h3>
+
+    <div class="flex flex-col gap-5 mb-8">
+      <!-- カテゴリフィルタ -->
+      <div id="filter-container" class="flex flex-wrap gap-2 justify-center" role="group" aria-label="カテゴリフィルタ"></div>
+
+      <!-- 日付・検索 -->
+      <div class="flex flex-wrap gap-3 justify-center items-center">
+        <select id="dateFilter" class="px-4 py-2 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:border-gray-600 transition">
+          <option value="全期間">全期間</option>
+        </select>
+        <input
+          type="search"
+          id="searchBar"
+          placeholder="タイトル・タグで検索..."
+          aria-label="記事を検索"
+          class="px-4 py-2 border border-gray-300 rounded outline-none text-sm w-full md:w-72 focus:border-gray-600 transition bg-white"
+        >
+      </div>
+    </div>
+
+    <!-- 記事件数表示 -->
+    <p id="articleCount" class="text-xs text-gray-400 serif text-right mb-4"></p>
+
+    <!-- 記事リスト -->
+    <div id="article-list" class="space-y-3" role="list"></div>
+  </section>
+
+  <!-- 問い合わせセクション -->
+  <section id="contact" class="py-20 px-6 bg-white border-t border-gray-200">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-16 items-start">
+
+      <div class="md:w-[40%] pt-4">
+        <h3 class="text-2xl serif mb-6">共に「未来」を描く対話を。</h3>
+        <p class="text-justify text-gray-600 leading-loose">
+          この場所は、単なる発信の場ではなく、志を共にする方々との対話の場です。<br>
+          若き挑戦者の熱量、資産家や投資家の皆様が抱く次世代への視座。<br>
+          立場を超えた交わりの中にこそ、新しい日本の未来が宿ると信じています。
+        </p>
+      </div>
+
+      <div class="md:w-[60%] w-full border border-gray-200 p-8 md:p-10 rounded-xl shadow-sm bg-gray-50/50">
+        <h4 class="text-lg serif font-normal mb-6 text-center border-b border-gray-200 pb-4">問い合わせ・参画フォーム</h4>
+        <form id="contactForm" class="space-y-6" novalidate>
+          <fieldset>
+            <legend class="block text-sm font-normal mb-3 serif">立場</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="role" value="investor" class="peer sr-only" required>
+                <span class="block w-full text-center px-1 py-3 border border-gray-300 rounded-lg peer-checked:bg-gray-800 peer-checked:text-white transition text-[11px] md:text-sm serif">資産家・投資家</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="role" value="challenger" class="peer sr-only">
+                <span class="block w-full text-center px-1 py-3 border border-gray-300 rounded-lg peer-checked:bg-gray-800 peer-checked:text-white transition text-[11px] md:text-sm serif">若き挑戦者</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="role" value="other" class="peer sr-only">
+                <span class="block w-full text-center px-1 py-3 border border-gray-300 rounded-lg peer-checked:bg-gray-800 peer-checked:text-white transition text-[11px] md:text-sm serif">その他</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="contactName" class="block text-sm font-normal mb-3 serif">お名前</label>
+            <input id="contactName" type="text" placeholder="お名前を入力" autocomplete="name"
+              class="w-full border-b border-gray-300 py-3 outline-none bg-transparent focus:border-gray-700 transition" required>
+          </div>
+
+          <div>
+            <label for="contactEmail" class="block text-sm font-normal mb-3 serif">電子メールアドレス</label>
+            <input id="contactEmail" type="email" placeholder="メールアドレスを入力" autocomplete="email"
+              class="w-full border-b border-gray-300 py-3 outline-none bg-transparent focus:border-gray-700 transition" required>
+          </div>
+
+          <div>
+            <label for="inquiryContent" class="block text-sm font-normal mb-3 serif">内容・思索</label>
+            <textarea id="inquiryContent" rows="5"
+              class="w-full border border-gray-300 rounded-lg p-4 outline-none bg-white focus:border-gray-600 transition resize-y"
+              placeholder="こちらに思索や背景をご記入ください" required></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-gray-800 text-white py-4 font-normal serif tracking-widest hover:bg-black active:scale-[0.99] transition rounded-lg">
+            意思を送る
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="py-10 px-6 border-t border-gray-200 text-center">
+    <p class="text-xs text-gray-400 serif tracking-widest">© 2025 人生の羅針盤. All rights reserved.</p>
+  </footer>
+
+  <!-- 記事詳細モーダル -->
+  <div
+    id="articleModal"
+    class="fixed inset-0 z-[60] flex items-end md:items-center justify-center bg-black/60 hidden p-0 md:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div
+      id="modalPanel"
+      class="bg-[#f2f1ef] w-full md:max-w-3xl rounded-t-2xl md:rounded-sm shadow-2xl serif relative flex flex-col max-h-[92vh] md:max-h-[88vh]"
+      onclick="event.stopPropagation()"
+    >
+      <!-- モーダルヘッダー -->
+      <div class="flex justify-between items-center px-6 md:px-10 py-5 border-b border-gray-300 shrink-0">
+        <span id="modalMeta" class="text-xs tracking-widest text-gray-500"></span>
+        <button
+          id="modalCloseBtn"
+          class="text-xs tracking-widest text-gray-500 hover:text-black transition px-2 py-1"
+          aria-label="モーダルを閉じる"
+        >CLOSE ×</button>
+      </div>
+
+      <!-- モーダル本文 -->
+      <div class="px-6 md:px-16 py-10 overflow-y-auto flex-grow">
+        <h2 id="modalTitle" class="text-2xl md:text-3xl leading-tight mb-6 tracking-normal"></h2>
+        <div class="flex flex-wrap justify-between text-xs text-gray-400 mb-10 border-b border-gray-300 pb-4 gap-2">
+          <span id="modalAuthor"></span>
+          <span id="modalReadTime"></span>
+        </div>
+        <div id="modalContent" class="text-gray-800 text-base md:text-lg leading-loose"></div>
+      </div>
+
+      <!-- モーダルフッター -->
+      <div class="px-6 md:px-10 py-6 bg-[#e8e7e5] border-t border-gray-300 flex flex-col md:flex-row items-center justify-between gap-4 shrink-0">
+        <p class="text-xs text-gray-500">ご感想やご自身の思索をお寄せください。</p>
+        <div class="flex gap-3">
+          <button
+            id="copyBtn"
+            class="px-5 py-2.5 border border-gray-400 text-sm hover:bg-gray-200 active:scale-95 transition rounded"
+          >リンクを記録</button>
+          <button
+            id="dialogBtn"
+            class="bg-black text-white px-6 py-2.5 text-sm hover:bg-gray-800 active:scale-95 transition rounded"
+          >この件で対話する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- script.js を type="module" で読み込む -->
+  <script type="module" src="script.js"></script>
+
+  <!-- モバイルメニュートグル（モジュール外で処理） -->
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const menu   = document.getElementById('mobileMenu');
+    toggle?.addEventListener('click', () => menu.classList.toggle('hidden'));
+    // メニュー内リンクをタップしたら閉じる
+    menu?.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => menu.classList.add('hidden'))
+    );
+  </script>
+
+</body>
+</html>
