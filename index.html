@@ -41,15 +41,21 @@
       font-family: 'Noto Serif JP', serif;
     }
 
-    /* 立場ボタン：選択時は枠線の色を変え、太くする（レイアウトがずれないよう影で太さを足す） */
-    .role-radio:checked + .role-label {
-      border-color: #2b4257;
-      box-shadow: 0 0 0 1.5px #2b4257;
-      color: #2b4257;
+    /* 立場ボタン：ホバーで色が変わり、選択時は濃紺で塗りつぶして文字を白に反転 */
+    .role-label:hover {
+      background-color: #dfe6ed;
+      border-color: #1c2b3a;
+      color: #1c2b3a;
+    }
+    .role-radio:checked + .role-label,
+    .role-radio:checked + .role-label:hover {
+      background-color: #1c2b3a;
+      border-color: #1c2b3a;
+      color: #ffffff;
       font-weight: 700;
     }
     .role-radio:focus-visible + .role-label {
-      outline: 2px solid #2b4257;
+      outline: 2px solid #1c2b3a;
       outline-offset: 3px;
     }
 
@@ -182,7 +188,7 @@
             探究領域を見る →
           </a>
           <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">
-            論考・分析一覧へ →
+            論考と分析一覧へ →
           </a>
         </div>
       </div>
@@ -254,7 +260,7 @@
 
       <div class="mt-14 pt-8 border-t border-[#c4c4c4] flex justify-between items-center text-sm tracking-[0.06em]">
         <a href="#/" class="text-[#333333] hover:text-[#111111] transition-colors">← 思考の原点へ戻る</a>
-        <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">論考・分析を見る →</a>
+        <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">論考と分析を見る →</a>
       </div>
     </div>
   </section>
@@ -267,7 +273,7 @@
       <div class="mb-12 pb-8 border-b border-[#c4c4c4]">
         <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">ESSAYS &amp; ANALYSIS</p>
         <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
-          論考・分析
+          論考と分析
         </h1>
         <p class="text-base text-[#333333]">
           時代を貫く構造と、実践の中から得られた思索の分析。記事を選択すると専用ページで開きます。
@@ -320,7 +326,7 @@
     <div class="max-w-3xl mx-auto">
       <div class="mb-10">
         <a href="#/articles" class="inline-flex items-center text-sm tracking-[0.06em] text-[#333333] hover:text-[#111111] transition-colors">
-          ← 論考・分析一覧へ戻る
+          ← 論考と分析一覧へ戻る
         </a>
       </div>
 
@@ -360,7 +366,7 @@
 
         <div class="mt-8">
           <a href="#/articles" class="inline-flex items-center text-sm tracking-[0.06em] text-[#333333] hover:text-[#111111] transition-colors">
-            ← 論考・分析一覧へ戻る
+            ← 論考と分析一覧へ戻る
           </a>
         </div>
       </footer>
@@ -383,6 +389,9 @@
       </div>
 
       <div class="border-2 border-[#111111] p-6 sm:p-12">
+      <h2 class="font-serif-jp text-xl sm:text-2xl font-bold tracking-[0.2em] text-center text-[#111111] mb-10 pb-6 border-b border-[#c4c4c4]">
+        お問い合わせフォーム
+      </h2>
       <form id="contactForm" class="space-y-8">
         <!-- 立場選択（選択時は枠線と文字色のみ変化） -->
         <div>
@@ -390,25 +399,25 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <input type="radio" name="role" id="role-leader" value="政治・行政・財界・有識者" class="sr-only role-radio" />
-              <label for="role-leader" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
+              <label for="role-leader" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 政治・行政・財界・有識者
               </label>
             </div>
             <div>
               <input type="radio" name="role" id="role-investor" value="資産家・教育支援・投資家" class="sr-only role-radio" />
-              <label for="role-investor" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
+              <label for="role-investor" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 資産家・教育支援・投資家
               </label>
             </div>
             <div>
               <input type="radio" name="role" id="role-youth" value="若き挑戦者・学生・研究者" class="sr-only role-radio" />
-              <label for="role-youth" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
+              <label for="role-youth" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 若き挑戦者・学生・研究者
               </label>
             </div>
             <div>
               <input type="radio" name="role" id="role-other" value="その他・実践家" class="sr-only role-radio" />
-              <label for="role-other" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
+              <label for="role-other" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 その他・実践家
               </label>
             </div>
@@ -466,7 +475,7 @@
         <div class="pt-2">
           <button
             type="submit"
-            class="w-full sm:w-auto px-12 py-3.5 rounded-lg bg-[#111111] text-white text-base font-bold tracking-[0.16em] hover:bg-[#2b4257] transition-colors"
+            class="block w-full px-12 py-3.5 rounded-lg bg-[#111111] text-white text-center text-base font-bold tracking-[0.16em] hover:bg-[#2b4257] transition-colors"
           >
             意思を送る
           </button>
@@ -494,7 +503,7 @@
       <div class="flex flex-wrap gap-6 text-sm tracking-[0.05em] text-[#333333]">
         <a href="#/" class="hover:text-[#111111]">思考の原点</a>
         <a href="#/domains" class="hover:text-[#111111]">探究領域</a>
-        <a href="#/articles" class="hover:text-[#111111]">論考・分析</a>
+        <a href="#/articles" class="hover:text-[#111111]">論考と分析</a>
         <a href="#/contact" class="hover:text-[#111111]">対話・参画</a>
       </div>
     </div>
@@ -681,7 +690,7 @@
       const active = filterState[group] === value;
       const cls = active
         ? 'bg-[#1c2b3a] text-white border-[#1c2b3a] font-bold'
-        : 'bg-white text-[#222222] border-[#8a8a8a] hover:border-[#1c2b3a] hover:text-[#111111]';
+        : 'bg-white text-[#222222] border-[#8a8a8a] hover:bg-[#dfe6ed] hover:border-[#1c2b3a] hover:text-[#1c2b3a]';
       return `<button type="button" data-filter-group="${group}" data-filter-value="${value}" aria-pressed="${active}" class="px-3 py-1.5 border rounded-lg text-sm font-medium tracking-[0.04em] leading-tight transition-colors ${cls}">${label}</button>`;
     }
 
