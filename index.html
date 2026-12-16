@@ -12,12 +12,12 @@
   <style>
     :root {
       --bg-primary: #ffffff;
-      --bg-secondary: #fafafa;
-      --text-primary: #242424;
-      --text-secondary: #666666;
+      --bg-secondary: #f2f4f6;
+      --text-primary: #111111;
+      --text-secondary: #333333;
       --accent-navy: #2b4257;
-      --accent-muted: #888888;
-      --border-hairline: #e5e5e5;
+      --accent-muted: #4d4d4d;
+      --border-hairline: #c4c4c4;
     }
 
     html {
@@ -30,8 +30,10 @@
     body {
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      line-height: 1.9;
-      letter-spacing: 0.04em;
+      font-size: 17px;
+      line-height: 1.95;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
@@ -39,11 +41,16 @@
       font-family: 'Noto Serif JP', serif;
     }
 
-    /* ラジオボタン選択時：枠線と文字色のみ変化（背景は塗りつぶさない） */
+    /* 立場ボタン：選択時は枠線の色を変え、太くする（レイアウトがずれないよう影で太さを足す） */
     .role-radio:checked + .role-label {
-      border-color: var(--text-primary);
-      color: var(--text-primary);
-      font-weight: 500;
+      border-color: #2b4257;
+      box-shadow: 0 0 0 1.5px #2b4257;
+      color: #2b4257;
+      font-weight: 700;
+    }
+    .role-radio:focus-visible + .role-label {
+      outline: 2px solid #2b4257;
+      outline-offset: 3px;
     }
 
     /* 記事本文（Markdown）の組版スタイル */
@@ -94,29 +101,30 @@
 
     .nav-link-active {
       color: var(--text-primary) !important;
-      border-bottom: 1px solid var(--text-primary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent-navy);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-[#2b4257] selection:text-white flex flex-col min-h-screen">
 
   <!-- ヘッダーナビゲーション -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#e5e5e5]">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#c4c4c4]">
     <div class="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
-      <a id="siteTitleLink" href="#/" class="font-serif-jp text-sm sm:text-base font-medium tracking-[0.14em] text-[#242424] hover:opacity-70 transition-opacity">
+      <a id="siteTitleLink" href="#/" class="font-serif-jp text-base sm:text-lg font-bold tracking-[0.06em] text-[#111111] hover:opacity-70 transition-opacity">
         日本の未来を担う全ての人へ
       </a>
 
       <!-- PCナビゲーション -->
-      <nav class="hidden md:flex items-center space-x-8 text-xs tracking-[0.14em] text-[#666666]">
-        <a href="#/" data-nav="home" class="py-1 hover:text-[#242424] transition-colors">思考の原点</a>
-        <a href="#/domains" data-nav="domains" class="py-1 hover:text-[#242424] transition-colors">探究領域</a>
-        <a href="#/articles" data-nav="articles" class="py-1 hover:text-[#242424] transition-colors">論考・分析</a>
-        <a href="#/contact" data-nav="contact" class="py-1 hover:text-[#242424] transition-colors">対話・参画</a>
+      <nav class="hidden md:flex items-center space-x-8 font-medium text-sm tracking-[0.06em] text-[#333333]">
+        <a href="#/origin" data-nav="home" class="py-1 hover:text-[#111111] transition-colors">思考の原点</a>
+        <a href="#/domains" data-nav="domains" class="py-1 hover:text-[#111111] transition-colors">探究領域</a>
+        <a href="#/articles" data-nav="articles" class="py-1 hover:text-[#111111] transition-colors">論考・分析</a>
+        <a href="#/contact" data-nav="contact" class="py-1 hover:text-[#111111] transition-colors">対話・参画</a>
       </nav>
 
       <!-- モバイルメニューボタン -->
-      <button id="mobileMenuBtn" type="button" aria-label="メニューを開く" class="md:hidden p-2 text-[#242424] focus:outline-none">
+      <button id="mobileMenuBtn" type="button" aria-label="メニューを開く" class="md:hidden p-2 text-[#111111] focus:outline-none">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
@@ -124,11 +132,11 @@
     </div>
 
     <!-- モバイルメニュー -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-[#e5e5e5] px-6 py-5 space-y-4 text-xs tracking-[0.14em] text-[#666666]">
-      <a href="#/" data-nav="home" class="block hover:text-[#242424]">思考の原点</a>
-      <a href="#/domains" data-nav="domains" class="block hover:text-[#242424]">探究領域</a>
-      <a href="#/articles" data-nav="articles" class="block hover:text-[#242424]">論考・分析</a>
-      <a href="#/contact" data-nav="contact" class="block hover:text-[#242424]">対話・参画</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-[#c4c4c4] px-6 py-5 space-y-4 text-sm tracking-[0.06em] text-[#333333]">
+      <a href="#/origin" data-nav="home" class="block hover:text-[#111111]">思考の原点</a>
+      <a href="#/domains" data-nav="domains" class="block hover:text-[#111111]">探究領域</a>
+      <a href="#/articles" data-nav="articles" class="block hover:text-[#111111]">論考・分析</a>
+      <a href="#/contact" data-nav="contact" class="block hover:text-[#111111]">対話・参画</a>
     </div>
   </header>
 
@@ -137,12 +145,12 @@
   ========================================================== -->
   <main id="page-home" class="flex-grow">
     <!-- ヒーローセクション -->
-    <section class="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center text-center px-6 sm:px-10 border-b border-[#e5e5e5]">
+    <section class="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center text-center px-6 sm:px-10 border-b border-[#c4c4c4]">
       <div class="max-w-4xl mx-auto">
-        <h1 class="font-serif-jp text-3xl sm:text-5xl font-medium leading-[1.35] tracking-[0.1em] text-[#242424] mb-6">
+        <h1 class="font-serif-jp text-3xl sm:text-5xl font-bold leading-[1.35] tracking-[0.1em] text-[#111111] mb-6">
           日本の未来を担う人材へ
         </h1>
-        <p class="text-xs sm:text-sm tracking-[0.22em] text-[#888888] mb-8">
+        <p class="text-sm sm:text-base tracking-[0.05em] text-[#4d4d4d] mb-8">
           Nippon Alliance for Grand Strategy and Education
         </p>
       </div>
@@ -151,13 +159,13 @@
     <!-- 思考の原点セクション -->
     <section id="origin-section" class="py-20 sm:py-28 px-6 sm:px-10">
       <div class="max-w-3xl mx-auto">
-        <div class="mb-10">
-          <h2 class="font-serif-jp text-2xl sm:text-3xl font-medium tracking-[0.08em] text-[#242424]">
+        <div id="origin-heading" class="mb-10">
+          <h2 class="font-serif-jp text-2xl sm:text-3xl font-bold tracking-[0.08em] text-[#111111]">
             思考の原点
           </h2>
         </div>
 
-        <div class="space-y-7 text-sm sm:text-base text-[#242424] leading-[2.1]">
+        <div class="space-y-7 text-base sm:text-lg text-[#111111] leading-[2.1]">
           <p>
             国家の行方を左右するのは、一時的な制度や資本の多寡ではなく、その時代を生きる「人」の器量と志です。どれほど精緻な戦略を描こうとも、それを担い、現場で泥にまみれながら形にする人材がいなければ、すべては机上の空論に終わります。
           </p>
@@ -169,11 +177,11 @@
           </p>
         </div>
 
-        <div class="mt-14 pt-8 border-t border-[#e5e5e5] flex flex-wrap items-center justify-between gap-4 text-xs tracking-[0.14em]">
-          <a href="#/domains" class="text-[#242424] hover:opacity-70 transition-opacity">
+        <div class="mt-14 pt-8 border-t border-[#c4c4c4] flex flex-wrap items-center justify-between gap-4 text-sm tracking-[0.06em]">
+          <a href="#/domains" class="text-[#111111] hover:opacity-70 transition-opacity">
             探究領域を見る →
           </a>
-          <a href="#/articles" class="text-[#242424] hover:opacity-70 transition-opacity">
+          <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">
             論考・分析一覧へ →
           </a>
         </div>
@@ -186,72 +194,67 @@
   ========================================================== -->
   <section id="page-domains" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
     <div class="max-w-5xl mx-auto">
-      <div class="mb-14 pb-8 border-b border-[#e5e5e5]">
-        <p class="text-[11px] tracking-[0.24em] text-[#888888] uppercase mb-2">FIELDS OF INQUIRY</p>
-        <h1 class="font-serif-jp text-2xl sm:text-4xl font-medium tracking-[0.08em] text-[#242424] mb-4">
+      <div class="mb-14 pb-8 border-b border-[#c4c4c4]">
+        <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">FIELDS OF INQUIRY</p>
+        <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
           探究領域
         </h1>
-        <p class="text-sm text-[#666666] max-w-2xl">
-          国家の独立と繁栄、そして次世代の育成に不可欠な5つの領域を横断的に探究しています。
+        <p class="text-base text-[#333333] max-w-2xl">
+          国家の独立と繁栄、そして次世代の育成に不可欠な4つの領域を横断的に探究しています。
         </p>
       </div>
 
-      <!-- 探究領域カード -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-        <div class="bg-white border border-[#e5e5e5] p-8 sm:p-10 hover:border-[#242424] transition-colors">
-          <p class="text-[11px] tracking-[0.18em] text-[#888888] uppercase mb-3">POLITICS &amp; ECONOMY</p>
-          <h3 class="font-serif-jp text-xl font-medium text-[#242424] mb-4">
-            政治・経済
-          </h3>
-          <p class="text-sm text-[#666666] leading-[1.95]">
+      <!-- 探究領域カード（横長） -->
+      <div class="space-y-5">
+        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
+          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
+            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">POLITICS &amp; ECONOMY</p>
+            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
+              政治・経済
+            </h3>
+          </div>
+          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
             長期的な国富を生む産業政策、金融資本市場のあり方、そして公益に資する資本主義の構造と、国家運営の要諦を考察します。
           </p>
         </div>
-
-        <div class="bg-white border border-[#e5e5e5] p-8 sm:p-10 hover:border-[#242424] transition-colors">
-          <p class="text-[11px] tracking-[0.18em] text-[#888888] uppercase mb-3">HISTORY, DIPLOMACY &amp; INTERNATIONAL POLITICS</p>
-          <h3 class="font-serif-jp text-xl font-medium text-[#242424] mb-4">
-            歴史・外交・国際政治
-          </h3>
-          <p class="text-sm text-[#666666] leading-[1.95]">
+        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
+          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
+            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">HISTORY, DIPLOMACY &amp; INTERNATIONAL POLITICS</p>
+            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
+              歴史・外交・国際政治
+            </h3>
+          </div>
+          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
             先人の失敗と英知が刻まれた歴史の文脈を読み解き、国際秩序の地殻変動を見据えた外交・地政学・安全保障のあり方を探究します。
           </p>
         </div>
-
-        <div class="bg-white border border-[#e5e5e5] p-8 sm:p-10 hover:border-[#242424] transition-colors">
-          <p class="text-[11px] tracking-[0.18em] text-[#888888] uppercase mb-3">PHILOSOPHY &amp; RELIGION</p>
-          <h3 class="font-serif-jp text-xl font-medium text-[#242424] mb-4">
-            哲学・宗教
-          </h3>
-          <p class="text-sm text-[#666666] leading-[1.95]">
+        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
+          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
+            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">PHILOSOPHY &amp; RELIGION</p>
+            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
+              哲学・宗教
+            </h3>
+          </div>
+          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
             目先の効率や流行に流されない判断軸を養うため、哲学と宗教が育んできた思想の系譜と、日本固有の文明観・倫理観を現代に問い直します。
           </p>
         </div>
-
-        <div class="bg-white border border-[#e5e5e5] p-8 sm:p-10 hover:border-[#242424] transition-colors">
-          <p class="text-[11px] tracking-[0.18em] text-[#888888] uppercase mb-3">SCIENCE &amp; TECHNOLOGY</p>
-          <h3 class="font-serif-jp text-xl font-medium text-[#242424] mb-4">
-            科学技術・テクノロジー
-          </h3>
-          <p class="text-sm text-[#666666] leading-[1.95]">
-            現象の背後にある数理的・物理的原理から出発し、人工知能、半導体、エネルギー技術などの本質と、それを使いこなす人間の知性の役割を探究します。
-          </p>
-        </div>
-
-        <div class="bg-white border border-[#e5e5e5] p-8 sm:p-10 hover:border-[#242424] transition-colors">
-          <p class="text-[11px] tracking-[0.18em] text-[#888888] uppercase mb-3">INFRASTRUCTURE &amp; INDUSTRY</p>
-          <h3 class="font-serif-jp text-xl font-medium text-[#242424] mb-4">
-            インフラ・産業
-          </h3>
-          <p class="text-sm text-[#666666] leading-[1.95]">
-            食料安全保障を支える一次産業や、国土と社会を支えるインフラ基盤の現場に根ざし、持続可能な実業と地域再生の道を実践します。
+        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
+          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
+            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">SCIENCE, INFRASTRUCTURE &amp; INDUSTRY</p>
+            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
+              科学技術・インフラ・産業
+            </h3>
+          </div>
+          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
+            数理的・物理的原理から出発し、人工知能、半導体、エネルギー技術などの本質を探究するとともに、食料安全保障を支える一次産業や国土・社会を支えるインフラ基盤の現場に根ざし、持続可能な実業と地域再生の道を実践します。
           </p>
         </div>
       </div>
 
-      <div class="mt-14 pt-8 border-t border-[#e5e5e5] flex justify-between items-center text-xs tracking-[0.14em]">
-        <a href="#/" class="text-[#666666] hover:text-[#242424] transition-colors">← 思考の原点へ戻る</a>
-        <a href="#/articles" class="text-[#242424] hover:opacity-70 transition-opacity">論考・分析を見る →</a>
+      <div class="mt-14 pt-8 border-t border-[#c4c4c4] flex justify-between items-center text-sm tracking-[0.06em]">
+        <a href="#/" class="text-[#333333] hover:text-[#111111] transition-colors">← 思考の原点へ戻る</a>
+        <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">論考・分析を見る →</a>
       </div>
     </div>
   </section>
@@ -261,50 +264,50 @@
   ========================================================== -->
   <section id="page-articles" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
     <div class="max-w-5xl mx-auto">
-      <div class="mb-12 pb-8 border-b border-[#e5e5e5]">
-        <p class="text-[11px] tracking-[0.24em] text-[#888888] uppercase mb-2">ESSAYS &amp; ANALYSIS</p>
-        <h1 class="font-serif-jp text-2xl sm:text-4xl font-medium tracking-[0.08em] text-[#242424] mb-4">
+      <div class="mb-12 pb-8 border-b border-[#c4c4c4]">
+        <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">ESSAYS &amp; ANALYSIS</p>
+        <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
           論考・分析
         </h1>
-        <p class="text-sm text-[#666666]">
+        <p class="text-base text-[#333333]">
           時代を貫く構造と、実践の中から得られた思索の分析。記事を選択すると専用ページで開きます。
         </p>
       </div>
 
       <!-- 絞り込み・検索バー -->
-      <div class="bg-[#fafafa] border border-[#e5e5e5] p-5 sm:p-6 mb-10 space-y-6">
+      <div class="bg-[#f2f4f6] border border-[#c4c4c4] rounded-xl p-5 sm:p-6 mb-10 space-y-6">
         <div>
-          <p class="text-[11px] tracking-[0.14em] text-[#666666] mb-2.5">領域で絞り込む</p>
-          <div id="categoryButtons" class="flex flex-wrap gap-2"></div>
+          <p class="text-[13px] tracking-[0.06em] text-[#333333] mb-2.5">領域で絞り込む</p>
+          <div id="categoryButtons" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <div>
-          <p class="text-[11px] tracking-[0.14em] text-[#666666] mb-2.5">投稿年で絞り込む</p>
-          <div id="yearButtons" class="flex flex-wrap gap-2"></div>
+          <p class="text-[13px] tracking-[0.06em] text-[#333333] mb-2.5">投稿年で絞り込む</p>
+          <div id="yearButtons" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <div>
-          <p class="text-[11px] tracking-[0.14em] text-[#666666] mb-2.5">投稿月で絞り込む</p>
-          <div id="monthButtons" class="flex flex-wrap gap-2"></div>
+          <p class="text-[13px] tracking-[0.06em] text-[#333333] mb-2.5">投稿月で絞り込む</p>
+          <div id="monthButtons" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <div>
-          <label for="searchInput" class="block text-[11px] tracking-[0.14em] text-[#666666] mb-1.5">キーワード検索</label>
+          <label for="searchInput" class="block text-[13px] tracking-[0.06em] text-[#333333] mb-1.5">キーワード検索</label>
           <input
             id="searchInput"
             type="text"
             placeholder="タイトル・本文キーワードを入力..."
-            class="w-full bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-xs text-[#242424] placeholder-[#888888] focus:outline-none focus:border-[#242424]"
+            class="w-full bg-white border border-[#b5b5b5] rounded-lg px-4 py-2.5 text-base text-[#111111] placeholder-[#6b6b6b] focus:outline-none focus:border-[#111111]"
           />
         </div>
       </div>
 
       <!-- 記事一覧リスト -->
-      <div id="articleList" class="divide-y divide-[#e5e5e5] border-t border-b border-[#e5e5e5]">
+      <div id="articleList" class="divide-y divide-[#e5e5e5] border-t border-b border-[#c4c4c4]">
         <!-- JSで描画 -->
       </div>
 
-      <div id="emptyState" class="hidden py-16 text-center text-sm text-[#666666]">
+      <div id="emptyState" class="hidden py-16 text-center text-base text-[#333333]">
         条件に一致する論考が見つかりませんでした。
       </div>
     </div>
@@ -316,47 +319,47 @@
   <article id="page-article-detail" class="hidden flex-grow py-16 sm:py-24 px-6 sm:px-10 bg-white">
     <div class="max-w-3xl mx-auto">
       <div class="mb-10">
-        <a href="#/articles" class="inline-flex items-center text-xs tracking-[0.14em] text-[#666666] hover:text-[#242424] transition-colors">
+        <a href="#/articles" class="inline-flex items-center text-sm tracking-[0.06em] text-[#333333] hover:text-[#111111] transition-colors">
           ← 論考・分析一覧へ戻る
         </a>
       </div>
 
-      <header class="pb-8 mb-10 border-b border-[#e5e5e5]">
-        <div class="flex flex-wrap items-center gap-3 text-xs text-[#666666] mb-4">
-          <span id="detailCategory" class="px-2.5 py-1 border border-[#e5e5e5] text-[#242424] tracking-[0.08em]"></span>
+      <header class="pb-8 mb-10 border-b border-[#c4c4c4]">
+        <div class="flex flex-wrap items-center gap-3 text-sm text-[#333333] mb-4">
+          <span id="detailCategory" class="px-2.5 py-1 border border-[#c4c4c4] text-[#111111] tracking-[0.08em]"></span>
           <time id="detailDate" class="tracking-[0.08em]"></time>
           <span>・</span>
           <span id="detailReadTime"></span>
         </div>
-        <h1 id="detailTitle" class="font-serif-jp text-2xl sm:text-4xl font-medium leading-[1.45] tracking-[0.06em] text-[#242424] mb-4"></h1>
-        <p id="detailAuthor" class="text-xs text-[#666666] tracking-[0.1em]"></p>
+        <h1 id="detailTitle" class="font-serif-jp text-2xl sm:text-4xl font-bold leading-[1.45] tracking-[0.06em] text-[#111111] mb-4"></h1>
+        <p id="detailAuthor" class="text-sm text-[#333333] tracking-[0.1em]"></p>
       </header>
 
       <!-- Markdown本文 -->
-      <div id="detailBody" class="prose-custom text-sm sm:text-base"></div>
+      <div id="detailBody" class="prose-custom text-base sm:text-lg"></div>
 
       <!-- 記事末尾の対話導線 -->
-      <footer class="mt-16 pt-10 border-t border-[#e5e5e5]">
-        <div class="bg-[#fafafa] border border-[#e5e5e5] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <footer class="mt-16 pt-10 border-t border-[#c4c4c4]">
+        <div class="bg-[#f2f4f6] border border-[#c4c4c4] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p class="font-serif-jp text-base font-medium text-[#242424] mb-1">
+            <p class="font-serif-jp text-lg font-medium text-[#111111] mb-1">
               この論考について対話・議論を深める
             </p>
-            <p class="text-xs text-[#666666]">
+            <p class="text-sm text-[#333333]">
               ご意見や実践に向けたご相談は、対話・参画フォームよりお寄せください。
             </p>
           </div>
           <button
             id="discussArticleBtn"
             type="button"
-            class="shrink-0 px-6 py-3 bg-[#242424] text-white text-xs tracking-[0.14em] hover:bg-[#2b4257] transition-colors"
+            class="shrink-0 px-6 py-3 bg-[#111111] text-white text-sm tracking-[0.06em] hover:bg-[#2b4257] transition-colors"
           >
             このテーマで対話する
           </button>
         </div>
 
         <div class="mt-8">
-          <a href="#/articles" class="inline-flex items-center text-xs tracking-[0.14em] text-[#666666] hover:text-[#242424] transition-colors">
+          <a href="#/articles" class="inline-flex items-center text-sm tracking-[0.06em] text-[#333333] hover:text-[#111111] transition-colors">
             ← 論考・分析一覧へ戻る
           </a>
         </div>
@@ -369,42 +372,43 @@
   ========================================================== -->
   <section id="page-contact" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
     <div class="max-w-3xl mx-auto">
-      <div class="mb-12 pb-8 border-b border-[#e5e5e5]">
-        <p class="text-[11px] tracking-[0.24em] text-[#888888] uppercase mb-2">DIALOGUE &amp; PARTICIPATION</p>
-        <h1 class="font-serif-jp text-2xl sm:text-4xl font-medium tracking-[0.08em] text-[#242424] mb-4">
+      <div class="mb-12 pb-8 border-b border-[#c4c4c4]">
+        <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">DIALOGUE &amp; PARTICIPATION</p>
+        <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
           共に未来を育む対話を。
         </h1>
-        <p class="text-sm text-[#666666] leading-[1.95]">
+        <p class="text-base text-[#333333] leading-[1.95]">
           人材育成や教育への参画を志す方、次代を担う若き挑戦者、あるいは専門領域からの知見を共有いただける方からのご連絡をお待ちしております。
         </p>
       </div>
 
+      <div class="border-2 border-[#111111] p-6 sm:p-12">
       <form id="contactForm" class="space-y-8">
         <!-- 立場選択（選択時は枠線と文字色のみ変化） -->
         <div>
-          <span class="block text-xs tracking-[0.14em] text-[#242424] mb-3">お立場（いずれかを選択）</span>
+          <span class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-3">お立場（いずれかを選択）</span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <input type="radio" name="role" id="role-leader" value="政治・行政・財界・有識者" class="sr-only role-radio" checked />
-              <label for="role-leader" class="role-label block cursor-pointer border border-[#e5e5e5] bg-white px-4 py-3.5 text-xs text-[#666666] tracking-[0.08em] transition-colors hover:border-[#888888]">
+              <input type="radio" name="role" id="role-leader" value="政治・行政・財界・有識者" class="sr-only role-radio" />
+              <label for="role-leader" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 政治・行政・財界・有識者
               </label>
             </div>
             <div>
               <input type="radio" name="role" id="role-investor" value="資産家・教育支援・投資家" class="sr-only role-radio" />
-              <label for="role-investor" class="role-label block cursor-pointer border border-[#e5e5e5] bg-white px-4 py-3.5 text-xs text-[#666666] tracking-[0.08em] transition-colors hover:border-[#888888]">
+              <label for="role-investor" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 資産家・教育支援・投資家
               </label>
             </div>
             <div>
               <input type="radio" name="role" id="role-youth" value="若き挑戦者・学生・研究者" class="sr-only role-radio" />
-              <label for="role-youth" class="role-label block cursor-pointer border border-[#e5e5e5] bg-white px-4 py-3.5 text-xs text-[#666666] tracking-[0.08em] transition-colors hover:border-[#888888]">
+              <label for="role-youth" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 若き挑戦者・学生・研究者
               </label>
             </div>
             <div>
               <input type="radio" name="role" id="role-other" value="その他・実践家" class="sr-only role-radio" />
-              <label for="role-other" class="role-label block cursor-pointer border border-[#e5e5e5] bg-white px-4 py-3.5 text-xs text-[#666666] tracking-[0.08em] transition-colors hover:border-[#888888]">
+              <label for="role-other" class="role-label block cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2 text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
                 その他・実践家
               </label>
             </div>
@@ -413,84 +417,85 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label for="senderName" class="block text-xs tracking-[0.14em] text-[#242424] mb-2">お名前 <span class="text-[#888888]">*</span></label>
+            <label for="senderName" class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-2">お名前 <span class="text-[#4d4d4d]">*</span></label>
             <input
               id="senderName"
               name="name"
               type="text"
               required
               placeholder="山田 太郎"
-              class="w-full bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#242424] placeholder-[#888888] focus:outline-none focus:border-[#242424]"
+              class="w-full bg-transparent border-0 border-b border-[#c4c4c4] rounded-none px-0 py-2.5 text-base text-[#111111] placeholder-[#6b6b6b] focus:outline-none focus:border-[#111111] transition-colors"
             />
           </div>
           <div>
-            <label for="senderEmail" class="block text-xs tracking-[0.14em] text-[#242424] mb-2">メールアドレス <span class="text-[#888888]">*</span></label>
+            <label for="senderEmail" class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-2">メールアドレス <span class="text-[#4d4d4d]">*</span></label>
             <input
               id="senderEmail"
               name="email"
               type="email"
               required
               placeholder="name@example.com"
-              class="w-full bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#242424] placeholder-[#888888] focus:outline-none focus:border-[#242424]"
+              class="w-full bg-transparent border-0 border-b border-[#c4c4c4] rounded-none px-0 py-2.5 text-base text-[#111111] placeholder-[#6b6b6b] focus:outline-none focus:border-[#111111] transition-colors"
             />
           </div>
         </div>
 
         <div>
-          <label for="senderOrg" class="block text-xs tracking-[0.14em] text-[#242424] mb-2">ご所属・専門領域（任意）</label>
+          <label for="senderOrg" class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-2">ご所属・専門領域（任意）</label>
           <input
             id="senderOrg"
             name="organization"
             type="text"
             placeholder="例：〇〇大学 大学院 / 製造業経営 / 農業法人 など"
-            class="w-full bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#242424] placeholder-[#888888] focus:outline-none focus:border-[#242424]"
+            class="w-full bg-transparent border-0 border-b border-[#c4c4c4] rounded-none px-0 py-2.5 text-base text-[#111111] placeholder-[#6b6b6b] focus:outline-none focus:border-[#111111] transition-colors"
           />
         </div>
 
         <div>
-          <label for="senderMessage" class="block text-xs tracking-[0.14em] text-[#242424] mb-2">対話の主題・メッセージ <span class="text-[#888888]">*</span></label>
+          <label for="senderMessage" class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-2">対話の主題・メッセージ <span class="text-[#4d4d4d]">*</span></label>
           <textarea
             id="senderMessage"
             name="message"
             rows="6"
             required
             placeholder="関心のある領域や、議論したいテーマ、参画への思いをお書きください。"
-            class="w-full bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#242424] placeholder-[#888888] focus:outline-none focus:border-[#242424] leading-[1.9]"
+            class="w-full bg-white border border-[#b5b5b5] rounded-lg px-4 py-3 text-base text-[#111111] placeholder-[#6b6b6b] focus:outline-none focus:border-[#111111] transition-colors leading-[1.9]"
           ></textarea>
         </div>
 
         <div class="pt-2">
           <button
             type="submit"
-            class="w-full sm:w-auto px-10 py-3.5 bg-[#242424] text-white text-xs tracking-[0.18em] hover:bg-[#2b4257] transition-colors"
+            class="w-full sm:w-auto px-12 py-3.5 rounded-lg bg-[#111111] text-white text-base font-bold tracking-[0.16em] hover:bg-[#2b4257] transition-colors"
           >
             意思を送る
           </button>
         </div>
 
-        <div id="formFeedback" class="hidden border border-[#242424] bg-[#fafafa] p-5 text-xs text-[#242424] leading-[1.9]">
+        <div id="formFeedback" class="hidden border border-[#111111] rounded-lg p-5 text-sm text-[#111111] leading-[1.9]">
           メッセージを受け付けました。内容を確認のうえ、折り返しご連絡いたします。
         </div>
       </form>
+      </div>
     </div>
   </section>
 
   <!-- フッター -->
-  <footer class="border-t border-[#e5e5e5] bg-white py-12 px-6 sm:px-10 mt-auto">
+  <footer class="border-t border-[#c4c4c4] bg-white py-12 px-6 sm:px-10 mt-auto">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <p class="font-serif-jp text-sm tracking-[0.14em] text-[#242424] mb-1">
+        <p class="font-serif-jp text-base tracking-[0.06em] text-[#111111] mb-1">
           日本の未来を担う全ての人へ
         </p>
-        <p class="text-[11px] text-[#888888] tracking-[0.08em]">
+        <p class="text-[13px] text-[#4d4d4d] tracking-[0.08em]">
           Nippon Alliance for Grand Strategy and Education
         </p>
       </div>
-      <div class="flex flex-wrap gap-6 text-xs tracking-[0.12em] text-[#666666]">
-        <a href="#/" class="hover:text-[#242424]">思考の原点</a>
-        <a href="#/domains" class="hover:text-[#242424]">探究領域</a>
-        <a href="#/articles" class="hover:text-[#242424]">論考・分析</a>
-        <a href="#/contact" class="hover:text-[#242424]">対話・参画</a>
+      <div class="flex flex-wrap gap-6 text-sm tracking-[0.05em] text-[#333333]">
+        <a href="#/" class="hover:text-[#111111]">思考の原点</a>
+        <a href="#/domains" class="hover:text-[#111111]">探究領域</a>
+        <a href="#/articles" class="hover:text-[#111111]">論考・分析</a>
+        <a href="#/contact" class="hover:text-[#111111]">対話・参画</a>
       </div>
     </div>
   </footer>
@@ -531,7 +536,7 @@
       {
         id: 'first-principles-in-ai-and-mathematics',
         title: 'AI時代における数理的思考と人間の判断軸',
-        category: '科学技術・テクノロジー',
+        category: '科学技術・インフラ・産業',
         date: '2026.02.22',
         author: '主宰',
         readTime: '約5分',
@@ -551,7 +556,7 @@
       {
         id: 'soil-food-security-and-sovereignty',
         title: '国土と食料の安全保障——一次産業の現場から見る国家基盤',
-        category: 'インフラ・産業',
+        category: '科学技術・インフラ・産業',
         date: '2026.01.18',
         author: '主宰',
         readTime: '約7分',
@@ -638,7 +643,15 @@
         setActiveNav('home');
       }
 
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (hash === '#/origin') {
+        // 「思考の原点」の見出しが、固定ヘッダーのすぐ下（画面上部）に来るようにスクロール
+        const heading = document.getElementById('origin-heading');
+        const headerH = document.querySelector('header').offsetHeight;
+        const top = heading.getBoundingClientRect().top + window.scrollY - headerH - 32;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'instant' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
 
     function setActiveNav(navKey) {
@@ -658,7 +671,7 @@
       document.getElementById('page-article-detail').classList.remove('hidden');
     }
 
-    const CATEGORIES = ['政治・経済', '歴史・外交・国際政治', '哲学・宗教', '科学技術・テクノロジー', 'インフラ・産業'];
+    const CATEGORIES = ['政治・経済', '歴史・外交・国際政治', '哲学・宗教', '科学技術・インフラ・産業'];
     const filterState = { category: 'all', year: 'all', month: 'all' };
 
     function articleYear(article) { return article.date.split('.')[0]; }
@@ -667,9 +680,9 @@
     function filterButton(label, group, value) {
       const active = filterState[group] === value;
       const cls = active
-        ? 'bg-[#242424] text-white border-[#242424]'
-        : 'bg-white text-[#666666] border-[#e5e5e5] hover:border-[#242424] hover:text-[#242424]';
-      return `<button type="button" data-filter-group="${group}" data-filter-value="${value}" aria-pressed="${active}" class="px-3.5 py-1.5 border text-xs tracking-[0.08em] transition-colors ${cls}">${label}</button>`;
+        ? 'bg-[#1c2b3a] text-white border-[#1c2b3a] font-bold'
+        : 'bg-white text-[#222222] border-[#8a8a8a] hover:border-[#1c2b3a] hover:text-[#111111]';
+      return `<button type="button" data-filter-group="${group}" data-filter-value="${value}" aria-pressed="${active}" class="px-3 py-1.5 border rounded-lg text-sm font-medium tracking-[0.04em] leading-tight transition-colors ${cls}">${label}</button>`;
     }
 
     function renderFilterButtons() {
@@ -720,17 +733,17 @@
       listEl.innerHTML = filtered
         .map(
           article => `
-          <a href="#/article/${encodeURIComponent(article.id)}" class="group block py-8 sm:py-10 hover:bg-[#fafafa] px-2 sm:px-4 transition-colors">
-            <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#666666] mb-3">
-              <span class="px-2 py-0.5 border border-[#e5e5e5] text-[#242424]">${article.category}</span>
+          <a href="#/article/${encodeURIComponent(article.id)}" class="group block py-8 sm:py-10 hover:bg-[#f2f4f6] px-2 sm:px-4 transition-colors">
+            <div class="flex flex-wrap items-center gap-3 text-[13px] text-[#333333] mb-3">
+              <span class="px-2 py-0.5 border border-[#c4c4c4] text-[#111111]">${article.category}</span>
               <span>${article.date}</span>
               <span>・</span>
               <span>${article.readTime}</span>
             </div>
-            <h3 class="font-serif-jp text-lg sm:text-xl font-medium text-[#242424] group-hover:text-[#2b4257] transition-colors mb-2.5">
+            <h3 class="font-serif-jp text-xl sm:text-xl font-medium text-[#111111] group-hover:text-[#2b4257] transition-colors mb-2.5">
               ${article.title}
             </h3>
-            <p class="text-xs sm:text-sm text-[#666666] leading-[1.85] max-w-3xl">
+            <p class="text-sm sm:text-base text-[#333333] leading-[1.85] max-w-3xl">
               ${article.excerpt}
             </p>
           </a>
