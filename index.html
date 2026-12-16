@@ -105,6 +105,21 @@
       margin-bottom: 0.5rem;
     }
 
+
+    /* スクロールで現れるアニメーション（下からふわっと浮かび上がる） */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* OSで「動きを減らす」設定の場合は、移動せずフェードのみ */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transform: none; transition: opacity 1.2s ease; }
+    }
+
     .nav-link-active {
       color: var(--text-primary) !important;
       font-weight: 700;
@@ -123,7 +138,7 @@
 
       <!-- PCナビゲーション -->
       <nav class="hidden md:flex items-center space-x-8 font-medium text-sm tracking-[0.06em] text-[#333333]">
-        <a href="#/origin" data-nav="home" class="py-1 hover:text-[#111111] transition-colors">思考の原点</a>
+        <a href="#/origin" data-nav="origin" class="py-1 hover:text-[#111111] transition-colors">思考の原点</a>
         <a href="#/domains" data-nav="domains" class="py-1 hover:text-[#111111] transition-colors">探究領域</a>
         <a href="#/articles" data-nav="articles" class="py-1 hover:text-[#111111] transition-colors">論考・分析</a>
         <a href="#/contact" data-nav="contact" class="py-1 hover:text-[#111111] transition-colors">対話・参画</a>
@@ -139,7 +154,7 @@
 
     <!-- モバイルメニュー -->
     <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-[#c4c4c4] px-6 py-5 space-y-4 text-sm tracking-[0.06em] text-[#333333]">
-      <a href="#/origin" data-nav="home" class="block hover:text-[#111111]">思考の原点</a>
+      <a href="#/origin" data-nav="origin" class="block hover:text-[#111111]">思考の原点</a>
       <a href="#/domains" data-nav="domains" class="block hover:text-[#111111]">探究領域</a>
       <a href="#/articles" data-nav="articles" class="block hover:text-[#111111]">論考・分析</a>
       <a href="#/contact" data-nav="contact" class="block hover:text-[#111111]">対話・参画</a>
@@ -147,7 +162,7 @@
   </header>
 
   <!-- =========================================================
-       ページ1：トップ（タイトル ＋ 思考の原点のみ）
+       ページ1：トップ（タイトル ＋ メッセージ）
   ========================================================== -->
   <main id="page-home" class="flex-grow">
     <!-- ヒーローセクション -->
@@ -162,10 +177,36 @@
       </div>
     </section>
 
-    <!-- 思考の原点セクション -->
-    <section id="origin-section" class="py-20 sm:py-28 px-6 sm:px-10">
-      <div class="max-w-3xl mx-auto">
-        <div id="origin-heading" class="mb-10">
+    <!-- スクロール後に現れるメッセージ -->
+    <section class="py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="reveal font-serif-jp text-2xl sm:text-4xl font-semibold leading-[1.45] tracking-[0.1em] text-[#222222] mb-5">
+          人を育て、未来を育む。
+        </h2>
+        <p class="reveal font-serif-jp text-base sm:text-xl font-medium leading-[1.8] tracking-[0.08em] text-[#4d4d4d] mb-10" style="transition-delay:0.25s">
+          未来を創るのは、人の力である。
+        </p>
+        <div class="max-w-2xl space-y-6 text-sm sm:text-base leading-[2.1] tracking-[0.04em] text-[#555555]">
+          <p class="reveal" style="transition-delay:0.5s">
+            国家や社会の未来は、制度や技術だけによって決まるものではありません。それらを生み出し、運用し、次の世代へと引き継いでいくのは人間です。
+          </p>
+          <p class="reveal" style="transition-delay:0.75s">
+            一人ひとりが自ら考え、学び、信念を持って行動する。その積み重ねが、社会の力となり、国家の未来を形づくります。
+          </p>
+          <p class="reveal" style="transition-delay:1s">
+            だからこそ、何よりも人を育てることが重要です。知識や技術だけでなく、物事の本質を見極める思考力、歴史に学ぶ姿勢、社会に対する責任感を備えた人材を育てる。それが、長期的な日本の発展につながると考えます。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       ページ：思考の原点
+  ========================================================== -->
+  <section id="page-origin" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
+    <div class="max-w-3xl mx-auto">
+        <div class="mb-10">
           <h2 class="font-serif-jp text-2xl sm:text-3xl font-bold tracking-[0.08em] text-[#111111]">
             思考の原点
           </h2>
@@ -192,8 +233,7 @@
           </a>
         </div>
       </div>
-    </section>
-  </main>
+  </section>
 
   <!-- =========================================================
        ページ2：探究領域
@@ -602,16 +642,12 @@
 
     let currentArticle = null;
 
-    function scrollToOrigin(e) {
-      if (e) e.preventDefault();
-      document.getElementById('origin-section')?.scrollIntoView({ behavior: 'smooth' });
-    }
-
     // ページ切り替えルーター（URLハッシュ方式）
     function renderRoute() {
       const hash = window.location.hash || '#/';
       const pages = [
         'page-home',
+        'page-origin',
         'page-domains',
         'page-articles',
         'page-article-detail',
@@ -638,6 +674,9 @@
           document.getElementById('page-articles').classList.remove('hidden');
           setActiveNav('articles');
         }
+      } else if (hash === '#/origin') {
+        document.getElementById('page-origin').classList.remove('hidden');
+        setActiveNav('origin');
       } else if (hash === '#/domains') {
         document.getElementById('page-domains').classList.remove('hidden');
         setActiveNav('domains');
@@ -652,15 +691,7 @@
         setActiveNav('home');
       }
 
-      if (hash === '#/origin') {
-        // 「思考の原点」の見出しが、固定ヘッダーのすぐ下（画面上部）に来るようにスクロール
-        const heading = document.getElementById('origin-heading');
-        const headerH = document.querySelector('header').offsetHeight;
-        const top = heading.getBoundingClientRect().top + window.scrollY - headerH - 32;
-        window.scrollTo({ top: Math.max(top, 0), behavior: 'instant' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
+window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function setActiveNav(navKey) {
@@ -766,6 +797,19 @@
       renderRoute();
 
       window.addEventListener('hashchange', renderRoute);
+
+      // スクロールで要素をふわっと表示（画面から外れたら戻し、再度入ると再生）
+      const revealTargets = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            entry.target.classList.toggle('is-visible', entry.isIntersecting);
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+        revealTargets.forEach(el => io.observe(el));
+      } else {
+        revealTargets.forEach(el => el.classList.add('is-visible'));
+      }
 
       // 同一ハッシュの再クリックやリンク遷移を確実にハンドリング
       document.querySelectorAll('a[href^="#/"]').forEach(anchor => {
