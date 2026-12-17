@@ -183,24 +183,25 @@
       100% { background-size: 100% 0; background-position: bottom; }
     }
 
-    /* 大きな画面：画面を固定したまま、3つの画面が重なって入れ替わる */
-    @media (min-width: 768px) and (min-height: 700px) {
-      #scene { position: relative; height: 170vh; }
-      #sceneStage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-      .layer {
-        position: absolute;
-        inset: 0;
-        min-height: 0;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease-out;
-      }
-      .layer.is-active { opacity: 1; pointer-events: auto; transition: opacity 0.7s ease 0.25s; }
-      .layer-inner { opacity: 1; }
-      #layer1 .layer-inner, #layer2 .layer-inner { padding-top: 2rem; }
+    /* 画面を固定したまま、3つの画面がスライドショーのように入れ替わる（PC・スマホ共通） */
+    #scene { position: relative; height: 170vh; height: 170dvh; }
+    #sceneStage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+    .layer {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out;
     }
-    @media (max-width: 767px), (max-height: 699px) {
-      .scroll-cue { display: none; }
+    .layer.is-active { opacity: 1; pointer-events: auto; transition: opacity 0.7s ease 0.25s; }
+    .layer-inner { opacity: 1; }
+    #layer1 .layer-inner, #layer2 .layer-inner { padding-top: 2rem; }
+
+    /* 背の低い画面では、メッセージが収まるよう少し詰める */
+    @media (max-height: 700px) {
+      #layer2 .layer-inner .space-y-4 > * + * { margin-top: 0.75rem !important; }
+      #layer2 .layer-inner p { line-height: 1.8 !important; }
     }
 
     .nav-link-active {
@@ -253,10 +254,10 @@
         <!-- シーン0：最初に表示される画面（ヘッダーも非表示） -->
         <section id="layer0" class="layer is-active" data-layer="0">
           <div class="layer-inner text-center px-6 sm:px-10 max-w-4xl mx-auto">
-            <h1 class="font-serif-jp text-3xl sm:text-5xl font-bold leading-[1.35] tracking-[0.1em] text-[#111111]">
+            <h1 class="font-serif-jp text-[clamp(1.2rem,5.9vw,3rem)] font-bold leading-[1.35] tracking-[0.1em] text-[#111111] whitespace-nowrap">
               日本の未来を担う全ての人へ
             </h1>
-            <p class="text-sm sm:text-base tracking-[0.05em] text-[#4d4d4d] mt-6">
+            <p class="text-xs sm:text-base tracking-[0.04em] text-[#4d4d4d] mt-5 sm:mt-6">
               Nippon Alliance for Grand Strategy and Education
             </p>
           </div>
@@ -269,23 +270,23 @@
         <!-- シーン1：日本の未来を担う人材へ -->
         <section id="layer1" class="layer" data-layer="1">
           <div class="layer-inner text-center px-6 sm:px-10 max-w-4xl mx-auto">
-            <h2 class="font-serif-jp text-3xl sm:text-5xl font-bold leading-[1.35] tracking-[0.1em] text-[#111111]">
+            <h2 class="font-serif-jp text-[clamp(1.2rem,5.9vw,3rem)] font-bold leading-[1.35] tracking-[0.1em] text-[#111111] whitespace-nowrap">
               日本の未来を担う人材へ
             </h2>
           </div>
         </section>
 
         <!-- シーン2：人を育て、未来を育む -->
-        <section id="layer2" class="layer py-24 sm:py-0" data-layer="2">
+        <section id="layer2" class="layer" data-layer="2">
           <div class="layer-inner px-6 sm:px-10">
             <div class="max-w-5xl mx-auto">
               <h2 class="rise font-serif-jp text-2xl sm:text-4xl font-semibold leading-[1.45] tracking-[0.1em] text-[#222222]" style="--d:0.3s">
                 人を育て、未来を育む。
               </h2>
-              <p class="rise font-serif-jp text-base sm:text-xl font-medium leading-[1.8] tracking-[0.08em] text-[#4d4d4d] mt-5 mb-10" style="--d:0.5s">
+              <p class="rise font-serif-jp text-base sm:text-xl font-medium leading-[1.8] tracking-[0.08em] text-[#4d4d4d] mt-4 mb-6 sm:mt-5 sm:mb-10" style="--d:0.5s">
                 未来を創るのは、人の力である。
               </p>
-              <div class="max-w-2xl space-y-6 text-sm sm:text-base leading-[2.1] tracking-[0.04em] text-[#555555]">
+              <div class="max-w-2xl space-y-4 sm:space-y-6 text-sm sm:text-base leading-[1.9] sm:leading-[2.1] tracking-[0.04em] text-[#555555]">
                 <p class="rise" style="--d:0.7s">
                   国家や社会の未来は、制度や技術だけによって決まるものではありません。それらを生み出し、運用し、次の世代へと引き継いでいくのは人間です。
                 </p>
@@ -546,30 +547,61 @@
       <form id="contactForm" class="space-y-8">
         <!-- 立場選択（選択時は枠線と文字色のみ変化） -->
         <div>
-          <span class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-3">お立場（いずれかを選択）</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <input type="radio" name="role" id="role-leader" value="政治・行政・財界・有識者" class="sr-only role-radio" />
-              <label for="role-leader" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
-                政治・行政・財界・有識者
+          <span class="block text-sm font-bold tracking-[0.1em] text-[#111111] mb-1">お立場</span>
+          <p class="text-xs text-[#4d4d4d] mb-3">もっとも近いものを1つ選択してください</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="">
+              <input type="radio" name="role" id="role-gov" value="政治・行政関係者" class="sr-only role-radio" />
+              <label for="role-gov" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                政治・行政関係者
               </label>
             </div>
-            <div>
-              <input type="radio" name="role" id="role-investor" value="資産家・教育支援・投資家" class="sr-only role-radio" />
-              <label for="role-investor" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
-                資産家・教育支援・投資家
+            <div class="">
+              <input type="radio" name="role" id="role-biz" value="経営者・財界関係者" class="sr-only role-radio" />
+              <label for="role-biz" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                経営者・財界関係者
               </label>
             </div>
-            <div>
-              <input type="radio" name="role" id="role-youth" value="若き挑戦者・学生・研究者" class="sr-only role-radio" />
-              <label for="role-youth" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
-                若き挑戦者・学生・研究者
+            <div class="">
+              <input type="radio" name="role" id="role-scholar" value="研究者・有識者" class="sr-only role-radio" />
+              <label for="role-scholar" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                研究者・有識者
               </label>
             </div>
-            <div>
-              <input type="radio" name="role" id="role-other" value="その他・実践家" class="sr-only role-radio" />
-              <label for="role-other" class="role-label block w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3.5 py-2.5 text-center text-sm text-[#333333] tracking-[0.06em] leading-snug transition-colors">
-                その他・実践家
+            <div class="">
+              <input type="radio" name="role" id="role-edu" value="教育関係者" class="sr-only role-radio" />
+              <label for="role-edu" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                教育関係者
+              </label>
+            </div>
+            <div class="">
+              <input type="radio" name="role" id="role-invest" value="投資家・資産家" class="sr-only role-radio" />
+              <label for="role-invest" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                投資家・資産家
+              </label>
+            </div>
+            <div class="">
+              <input type="radio" name="role" id="role-youth" value="学生・若手社会人" class="sr-only role-radio" />
+              <label for="role-youth" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                学生・若手社会人
+              </label>
+            </div>
+            <div class="">
+              <input type="radio" name="role" id="role-media" value="メディア・出版関係者" class="sr-only role-radio" />
+              <label for="role-media" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                メディア・出版関係者
+              </label>
+            </div>
+            <div class="">
+              <input type="radio" name="role" id="role-field" value="事業者・実務家" class="sr-only role-radio" />
+              <label for="role-field" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                事業者・実務家
+              </label>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <input type="radio" name="role" id="role-other" value="その他" class="sr-only role-radio" />
+              <label for="role-other" class="role-label flex items-center justify-center min-h-[2.75rem] w-full cursor-pointer rounded-lg border border-[#b5b5b5] bg-transparent px-3 py-2 text-center text-sm text-[#333333] tracking-[0.04em] leading-snug transition-colors">
+                その他
               </label>
             </div>
           </div>
@@ -917,7 +949,6 @@ window.scrollTo({ top: 0, behavior: 'instant' });
       const sceneEl = document.getElementById('scene');
       const homePage = document.getElementById('page-home');
       const layers = Array.from(document.querySelectorAll('.layer'));
-      const wideMq = window.matchMedia('(min-width: 768px) and (min-height: 700px)');
       let state = 0;
       let locked = false;
       let lockTimer = null;
@@ -925,7 +956,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
 
       // 各画面で止まるスクロール位置（画面の高さに対する割合）
       const positions = () => { const vh = window.innerHeight; return [0, 0.35 * vh, 0.7 * vh]; };
-      const inZone = () => wideMq.matches && !homePage.classList.contains('hidden') && sceneEl.offsetHeight > 0;
+      const inZone = () => !homePage.classList.contains('hidden') && sceneEl.offsetHeight > 0;
 
       function setState(n) {
         state = n;
@@ -981,18 +1012,13 @@ window.scrollTo({ top: 0, behavior: 'instant' });
 
       function updateScene() {
         if (!sceneEl || sceneEl.offsetHeight === 0) return; // ホームが非表示のとき
-        if (wideMq.matches) {
-          if (!locked && window.scrollY < 5 && state !== 0) setState(0);
-          clearTimeout(syncTimer);
-          syncTimer = setTimeout(syncFromPosition, 180);
-        } else {
-          document.body.classList.toggle('home-intro', layers[0].classList.contains('is-active'));
-        }
+        if (!locked && window.scrollY < 5 && state !== 0) setState(0);
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(syncFromPosition, 180);
       }
       window.updateScene = updateScene;
       window.addEventListener('scroll', updateScene, { passive: true });
       window.addEventListener('resize', updateScene);
-      if (wideMq.addEventListener) wideMq.addEventListener('change', () => { setState(0); updateScene(); });
 
       // ホイール
       window.addEventListener('wheel', e => {
@@ -1025,17 +1051,6 @@ window.scrollTo({ top: 0, behavior: 'instant' });
       }, { passive: false });
       window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
 
-      // 小さな画面：各画面が表示領域に入ったら文字が現れる
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-          if (wideMq.matches) return;
-          entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting));
-          updateScene();
-        }, { threshold: 0.4 });
-        layers.forEach(el => io.observe(el));
-      } else {
-        layers.forEach(el => el.classList.add('is-active'));
-      }
       updateScene();
 
       // 同一ハッシュの再クリックやリンク遷移を確実にハンドリング
