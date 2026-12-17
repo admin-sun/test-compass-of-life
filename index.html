@@ -106,18 +106,101 @@
     }
 
 
-    /* スクロールで現れるアニメーション（下からふわっと浮かび上がる） */
-    .reveal {
+    /* ===== ヘッダー：固定表示（ホームの最初の画面だけ非表示） ===== */
+    body { padding-top: 4rem; }
+    body.is-home { padding-top: 0; }
+    #siteHeader { transition: opacity 0.7s ease, transform 0.7s ease; }
+    /* ホームでは、「人材へ」が消えたあとにヘッダーを表示する */
+    body.is-home:not(.home-intro) #siteHeader { transition-delay: 0.5s; }
+    body.is-home.home-intro #siteHeader {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* ===== ホーム：3つの画面が、スクロールで切り替わる =====
+       0：日本の未来を担う全ての人へ → 1：日本の未来を担う人材へ → 2：人を育て、未来を育む。 */
+    :root { --ease-expo: cubic-bezier(0.76, 0, 0.24, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+    #sceneStage { display: block; }
+    .layer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .layer-inner {
+      width: 100%;
+      opacity: 0;
+      transform: translateY(-16px) scale(0.99);
+      transition: opacity 0.2s ease-out, transform 0.3s ease-out; /* 消えるときはすぐに */
+    }
+    .layer.is-active .layer-inner {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.9s ease 0.25s, transform 1.2s var(--ease-out) 0.25s; /* 現れるときは、前の画面が消えてから */
+    }
+
+    /* メッセージの文字：下からふわっと浮かび上がる */
+    .rise {
       opacity: 0;
       transform: translateY(40px);
-      transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
-      will-change: opacity, transform;
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .layer.is-active .rise {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--d, 0s);
+    }
 
-    /* OSで「動きを減らす」設定の場合は、移動せずフェードのみ */
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { transform: none; transition: opacity 1.2s ease; }
+    /* スクロールの合図 */
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 2rem;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      color: #6b6b6b;
+    }
+    .scroll-cue i {
+      display: block;
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(#111111, #111111) no-repeat top / 100% 0;
+      background-color: #d4d4d4;
+      animation: cue-run 2s var(--ease-expo) infinite;
+    }
+    @keyframes cue-run {
+      0%   { background-size: 100% 0; background-position: top; }
+      50%  { background-size: 100% 100%; background-position: top; }
+      100% { background-size: 100% 0; background-position: bottom; }
+    }
+
+    /* 大きな画面：画面を固定したまま、3つの画面が重なって入れ替わる */
+    @media (min-width: 768px) and (min-height: 700px) {
+      #scene { position: relative; height: 170vh; }
+      #sceneStage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+      .layer {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-out;
+      }
+      .layer.is-active { opacity: 1; pointer-events: auto; transition: opacity 0.7s ease 0.25s; }
+      .layer-inner { opacity: 1; }
+      #layer1 .layer-inner, #layer2 .layer-inner { padding-top: 2rem; }
+    }
+    @media (max-width: 767px), (max-height: 699px) {
+      .scroll-cue { display: none; }
     }
 
     .nav-link-active {
@@ -127,10 +210,10 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#2b4257] selection:text-white flex flex-col min-h-screen">
+<body class="is-home home-intro antialiased selection:bg-[#2b4257] selection:text-white flex flex-col min-h-screen">
 
   <!-- ヘッダーナビゲーション -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#c4c4c4]">
+  <header id="siteHeader" class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#c4c4c4]">
     <div class="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
       <a id="siteTitleLink" href="#/" class="font-serif-jp text-base sm:text-lg font-bold tracking-[0.06em] text-[#111111] hover:opacity-70 transition-opacity">
         日本の未来を担う全ての人へ
@@ -141,7 +224,7 @@
         <a href="#/origin" data-nav="origin" class="py-1 hover:text-[#111111] transition-colors">思考の原点</a>
         <a href="#/domains" data-nav="domains" class="py-1 hover:text-[#111111] transition-colors">探究領域</a>
         <a href="#/articles" data-nav="articles" class="py-1 hover:text-[#111111] transition-colors">論考・分析</a>
-        <a href="#/contact" data-nav="contact" class="py-1 hover:text-[#111111] transition-colors">対話・参画</a>
+        <a href="#/contact" data-nav="contact" class="py-1 hover:text-[#111111] transition-colors">お問い合わせ</a>
       </nav>
 
       <!-- モバイルメニューボタン -->
@@ -157,7 +240,7 @@
       <a href="#/origin" data-nav="origin" class="block hover:text-[#111111]">思考の原点</a>
       <a href="#/domains" data-nav="domains" class="block hover:text-[#111111]">探究領域</a>
       <a href="#/articles" data-nav="articles" class="block hover:text-[#111111]">論考・分析</a>
-      <a href="#/contact" data-nav="contact" class="block hover:text-[#111111]">対話・参画</a>
+      <a href="#/contact" data-nav="contact" class="block hover:text-[#111111]">お問い合わせ</a>
     </div>
   </header>
 
@@ -165,75 +248,94 @@
        ページ1：トップ（タイトル ＋ メッセージ）
   ========================================================== -->
   <main id="page-home" class="flex-grow">
-    <!-- ヒーローセクション -->
-    <section class="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center text-center px-6 sm:px-10">
-      <div class="max-w-4xl mx-auto">
-        <h1 class="font-serif-jp text-3xl sm:text-5xl font-bold leading-[1.35] tracking-[0.1em] text-[#111111] mb-6">
-          日本の未来を担う人材へ
-        </h1>
-        <p class="text-sm sm:text-base tracking-[0.05em] text-[#4d4d4d] mb-8">
-          Nippon Alliance for Grand Strategy and Education
-        </p>
-      </div>
-    </section>
+    <div id="scene" data-s="0">
+      <div id="sceneStage">
+        <!-- シーン0：最初に表示される画面（ヘッダーも非表示） -->
+        <section id="layer0" class="layer is-active" data-layer="0">
+          <div class="layer-inner text-center px-6 sm:px-10 max-w-4xl mx-auto">
+            <h1 class="font-serif-jp text-3xl sm:text-5xl font-bold leading-[1.35] tracking-[0.1em] text-[#111111]">
+              日本の未来を担う全ての人へ
+            </h1>
+            <p class="text-sm sm:text-base tracking-[0.05em] text-[#4d4d4d] mt-6">
+              Nippon Alliance for Grand Strategy and Education
+            </p>
+          </div>
+          <div class="scroll-cue" aria-hidden="true">
+            <span>SCROLL</span>
+            <i></i>
+          </div>
+        </section>
 
-    <!-- スクロール後に現れるメッセージ -->
-    <section class="py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
-      <div class="max-w-5xl mx-auto">
-        <div class="w-14 h-[2px] bg-[#4d4d4d] mb-8"></div>
-        <h2 class="reveal font-serif-jp text-2xl sm:text-4xl font-semibold leading-[1.45] tracking-[0.1em] text-[#222222] mb-5">
-          人を育て、未来を育む。
-        </h2>
-        <p class="reveal font-serif-jp text-base sm:text-xl font-medium leading-[1.8] tracking-[0.08em] text-[#4d4d4d] mb-10" style="transition-delay:0.25s">
-          未来を創るのは、人の力である。
-        </p>
-        <div class="max-w-2xl space-y-6 text-sm sm:text-base leading-[2.1] tracking-[0.04em] text-[#555555]">
-          <p class="reveal" style="transition-delay:0.5s">
-            国家や社会の未来は、制度や技術だけによって決まるものではありません。それらを生み出し、運用し、次の世代へと引き継いでいくのは人間です。
-          </p>
-          <p class="reveal" style="transition-delay:0.75s">
-            一人ひとりが自ら考え、学び、信念を持って行動する。その積み重ねが、社会の力となり、国家の未来を形づくります。
-          </p>
-          <p class="reveal" style="transition-delay:1s">
-            だからこそ、何よりも人を育てることが重要です。知識や技術だけでなく、物事の本質を見極める思考力、歴史に学ぶ姿勢、社会に対する責任感を備えた人材を育てる。それが、長期的な日本の発展につながると考えます。
-          </p>
-        </div>
+        <!-- シーン1：日本の未来を担う人材へ -->
+        <section id="layer1" class="layer" data-layer="1">
+          <div class="layer-inner text-center px-6 sm:px-10 max-w-4xl mx-auto">
+            <h2 class="font-serif-jp text-3xl sm:text-5xl font-bold leading-[1.35] tracking-[0.1em] text-[#111111]">
+              日本の未来を担う人材へ
+            </h2>
+          </div>
+        </section>
+
+        <!-- シーン2：人を育て、未来を育む -->
+        <section id="layer2" class="layer py-24 sm:py-0" data-layer="2">
+          <div class="layer-inner px-6 sm:px-10">
+            <div class="max-w-5xl mx-auto">
+              <h2 class="rise font-serif-jp text-2xl sm:text-4xl font-semibold leading-[1.45] tracking-[0.1em] text-[#222222]" style="--d:0.3s">
+                人を育て、未来を育む。
+              </h2>
+              <p class="rise font-serif-jp text-base sm:text-xl font-medium leading-[1.8] tracking-[0.08em] text-[#4d4d4d] mt-5 mb-10" style="--d:0.5s">
+                未来を創るのは、人の力である。
+              </p>
+              <div class="max-w-2xl space-y-6 text-sm sm:text-base leading-[2.1] tracking-[0.04em] text-[#555555]">
+                <p class="rise" style="--d:0.7s">
+                  国家や社会の未来は、制度や技術だけによって決まるものではありません。それらを生み出し、運用し、次の世代へと引き継いでいくのは人間です。
+                </p>
+                <p class="rise" style="--d:0.9s">
+                  一人ひとりが自ら考え、学び、信念を持って行動する。その積み重ねが、社会の力となり、国家の未来を形づくります。
+                </p>
+                <p class="rise" style="--d:1.1s">
+                  だからこそ、何よりも人を育てることが重要です。知識や技術だけでなく、物事の本質を見極める思考力、歴史に学ぶ姿勢、社会に対する責任感を備えた人材を育てる。それが、長期的な日本の発展につながると考えます。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <!-- =========================================================
        ページ：思考の原点
   ========================================================== -->
   <section id="page-origin" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
-    <div class="max-w-3xl mx-auto">
-        <div class="mb-10">
-          <h2 class="font-serif-jp text-2xl sm:text-3xl font-bold tracking-[0.08em] text-[#111111]">
-            思考の原点
-          </h2>
-        </div>
-
-        <div class="space-y-7 text-base sm:text-lg text-[#111111] leading-[2.1]">
-          <p>
-            国家の行方を左右するのは、一時的な制度や資本の多寡ではなく、その時代を生きる「人」の器量と志です。どれほど精緻な戦略を描こうとも、それを担い、現場で泥にまみれながら形にする人材がいなければ、すべては机上の空論に終わります。
-          </p>
-          <p>
-            政治・経済・金融・外交といった国家運営の要諦から、歴史・哲学・数学・AI・先端技術、さらには一次産業やインフラといった生活と生存の基盤に至るまで——現代の課題は単一の専門領域だけでは決して解き明かせません。
-          </p>
-          <p>
-            ここに記す論考は、特定の立場や利害を超え、次代を担う若き挑戦者と、志を同じくする先達が出会い、日本の未来を育むための実学と対話の記録です。
-          </p>
-        </div>
-
-        <div class="mt-14 pt-8 border-t border-[#c4c4c4] flex flex-wrap items-center justify-between gap-4 text-sm tracking-[0.06em]">
-          <a href="#/domains" class="text-[#111111] hover:opacity-70 transition-opacity">
-            探究領域を見る →
-          </a>
-          <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">
-            論考と分析一覧へ →
-          </a>
-        </div>
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-12 pb-8 border-b border-[#c4c4c4] text-center">
+        <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">PHILOSOPHY</p>
+        <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
+          思考の原点
+        </h1>
       </div>
+
+      <div class="max-w-3xl space-y-7 text-base sm:text-lg text-[#111111] leading-[2.1]">
+        <p>
+          国家の行方を左右するのは、一時的な制度や資本の多寡ではなく、その時代を生きる「人」の器量と志です。どれほど精緻な戦略を描こうとも、それを担い、現場で泥にまみれながら形にする人材がいなければ、すべては机上の空論に終わります。
+        </p>
+        <p>
+          政治・経済・金融・外交といった国家運営の要諦から、歴史・哲学・数学・AI・先端技術、さらには一次産業やインフラといった生活と生存の基盤に至るまで——現代の課題は単一の専門領域だけでは決して解き明かせません。
+        </p>
+        <p>
+          ここに記す論考は、特定の立場や利害を超え、次代を担う若き挑戦者と、志を同じくする先達が出会い、日本の未来を育むための実学と対話の記録です。
+        </p>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-[#c4c4c4] flex flex-wrap items-center justify-between gap-4 text-sm tracking-[0.06em]">
+        <a href="#/domains" class="text-[#111111] hover:opacity-70 transition-opacity">
+          探究領域を見る →
+        </a>
+        <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">
+          論考と分析一覧へ →
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- =========================================================
@@ -241,66 +343,70 @@
   ========================================================== -->
   <section id="page-domains" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
     <div class="max-w-5xl mx-auto">
-      <div class="mb-14 pb-8 border-b border-[#c4c4c4]">
+      <div class="mb-14 pb-8 border-b border-[#c4c4c4] text-center">
         <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">FIELDS OF INQUIRY</p>
         <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
           探究領域
         </h1>
-        <p class="text-base text-[#333333] max-w-2xl">
+        <p class="text-base text-[#333333] max-w-2xl mx-auto">
           国家の独立と繁栄、そして次世代の育成に不可欠な4つの領域を横断的に探究しています。
         </p>
       </div>
 
-      <!-- 探究領域カード（横長） -->
-      <div class="space-y-5">
-        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
-          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
-            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">POLITICS &amp; ECONOMY</p>
-            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
-              政治・経済
+      <!-- 探究領域（コンパクトな一覧） -->
+      <div class="space-y-4">
+        <div class="grid md:grid-cols-[3.5rem_minmax(0,0.9fr)_minmax(0,1.7fr)] gap-x-6 gap-y-2 items-start px-6 sm:px-8 py-6 border border-[#c4c4c4] rounded-2xl bg-white">
+          <span class="hidden md:block font-serif-jp text-2xl font-light text-[#b5b5b5] leading-none pt-1">01</span>
+          <div>
+            <h3 class="font-serif-jp text-lg sm:text-xl font-bold text-[#111111] leading-snug">
+              政治<span class="text-[#9a9a9a] font-normal mx-1.5">/</span>経済
             </h3>
+            <p class="text-xs tracking-[0.1em] text-[#555555] uppercase mt-1.5 leading-snug">POLITICS &amp; ECONOMY</p>
           </div>
-          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
+          <p class="text-sm text-[#444444] leading-[1.9]">
             長期的な国富を生む産業政策、金融資本市場のあり方、そして公益に資する資本主義の構造と、国家運営の要諦を考察します。
           </p>
         </div>
-        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
-          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
-            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">HISTORY, DIPLOMACY &amp; INTERNATIONAL POLITICS</p>
-            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
-              歴史・外交・国際政治
+        <div class="grid md:grid-cols-[3.5rem_minmax(0,0.9fr)_minmax(0,1.7fr)] gap-x-6 gap-y-2 items-start px-6 sm:px-8 py-6 border border-[#c4c4c4] rounded-2xl bg-white">
+          <span class="hidden md:block font-serif-jp text-2xl font-light text-[#b5b5b5] leading-none pt-1">02</span>
+          <div>
+            <h3 class="font-serif-jp text-lg sm:text-xl font-bold text-[#111111] leading-snug">
+              歴史<span class="text-[#9a9a9a] font-normal mx-1.5">/</span>外交<span class="text-[#9a9a9a] font-normal mx-1.5">/</span>国際政治
             </h3>
+            <p class="text-xs tracking-[0.1em] text-[#555555] uppercase mt-1.5 leading-snug">HISTORY, DIPLOMACY &amp; INTERNATIONAL POLITICS</p>
           </div>
-          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
+          <p class="text-sm text-[#444444] leading-[1.9]">
             先人の失敗と英知が刻まれた歴史の文脈を読み解き、国際秩序の地殻変動を見据えた外交・地政学・安全保障のあり方を探究します。
           </p>
         </div>
-        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
-          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
-            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">PHILOSOPHY &amp; RELIGION</p>
-            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
-              哲学・宗教
+        <div class="grid md:grid-cols-[3.5rem_minmax(0,0.9fr)_minmax(0,1.7fr)] gap-x-6 gap-y-2 items-start px-6 sm:px-8 py-6 border border-[#c4c4c4] rounded-2xl bg-white">
+          <span class="hidden md:block font-serif-jp text-2xl font-light text-[#b5b5b5] leading-none pt-1">03</span>
+          <div>
+            <h3 class="font-serif-jp text-lg sm:text-xl font-bold text-[#111111] leading-snug">
+              哲学<span class="text-[#9a9a9a] font-normal mx-1.5">/</span>宗教
             </h3>
+            <p class="text-xs tracking-[0.1em] text-[#555555] uppercase mt-1.5 leading-snug">PHILOSOPHY &amp; RELIGION</p>
           </div>
-          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
+          <p class="text-sm text-[#444444] leading-[1.9]">
             目先の効率や流行に流されない判断軸を養うため、哲学と宗教が育んできた思想の系譜と、日本固有の文明観・倫理観を現代に問い直します。
           </p>
         </div>
-        <div class="bg-white border-2 border-[#c4c4c4] rounded-xl px-7 sm:px-10 py-8 md:flex md:items-start md:gap-12">
-          <div class="md:w-[32%] md:shrink-0 mb-4 md:mb-0">
-            <p class="text-[13px] tracking-[0.1em] text-[#4d4d4d] uppercase mb-2">SCIENCE, INFRASTRUCTURE &amp; INDUSTRY</p>
-            <h3 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#111111]">
-              科学技術・インフラ・産業
+        <div class="grid md:grid-cols-[3.5rem_minmax(0,0.9fr)_minmax(0,1.7fr)] gap-x-6 gap-y-2 items-start px-6 sm:px-8 py-6 border border-[#c4c4c4] rounded-2xl bg-white">
+          <span class="hidden md:block font-serif-jp text-2xl font-light text-[#b5b5b5] leading-none pt-1">04</span>
+          <div>
+            <h3 class="font-serif-jp text-lg sm:text-xl font-bold text-[#111111] leading-snug">
+              科学技術<span class="text-[#9a9a9a] font-normal mx-1.5">/</span>インフラ<span class="text-[#9a9a9a] font-normal mx-1.5">/</span>産業
             </h3>
+            <p class="text-xs tracking-[0.1em] text-[#555555] uppercase mt-1.5 leading-snug">SCIENCE, INFRASTRUCTURE &amp; INDUSTRY</p>
           </div>
-          <p class="text-base text-[#333333] leading-[1.95] md:flex-1">
+          <p class="text-sm text-[#444444] leading-[1.9]">
             数理的・物理的原理から出発し、人工知能、半導体、エネルギー技術などの本質を探究するとともに、食料安全保障を支える一次産業や国土・社会を支えるインフラ基盤の現場に根ざし、持続可能な実業と地域再生の道を実践します。
           </p>
         </div>
       </div>
 
       <div class="mt-14 pt-8 border-t border-[#c4c4c4] flex justify-between items-center text-sm tracking-[0.06em]">
-        <a href="#/" class="text-[#333333] hover:text-[#111111] transition-colors">← 思考の原点へ戻る</a>
+        <a href="#/origin" class="text-[#333333] hover:text-[#111111] transition-colors">← 思考の原点へ戻る</a>
         <a href="#/articles" class="text-[#111111] hover:opacity-70 transition-opacity">論考と分析を見る →</a>
       </div>
     </div>
@@ -311,7 +417,7 @@
   ========================================================== -->
   <section id="page-articles" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
     <div class="max-w-5xl mx-auto">
-      <div class="mb-12 pb-8 border-b border-[#c4c4c4]">
+      <div class="mb-12 pb-8 border-b border-[#c4c4c4] text-center">
         <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">ESSAYS &amp; ANALYSIS</p>
         <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
           論考と分析
@@ -393,7 +499,7 @@
               この論考について対話・議論を深める
             </p>
             <p class="text-sm text-[#333333]">
-              ご意見や実践に向けたご相談は、対話・参画フォームよりお寄せください。
+              ご意見や実践に向けたご相談は、お問い合わせフォームよりお寄せください。
             </p>
           </div>
           <button
@@ -415,24 +521,28 @@
   </article>
 
   <!-- =========================================================
-       ページ5：対話・参画（お問い合わせフォーム）
+       ページ5：お問い合わせ
   ========================================================== -->
   <section id="page-contact" class="hidden flex-grow py-20 sm:py-28 px-6 sm:px-10">
-    <div class="max-w-3xl mx-auto">
-      <div class="mb-12 pb-8 border-b border-[#c4c4c4]">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-12 pb-8 border-b border-[#c4c4c4] text-center">
         <p class="text-[13px] tracking-[0.06em] text-[#4d4d4d] uppercase mb-2">DIALOGUE &amp; PARTICIPATION</p>
         <h1 class="font-serif-jp text-2xl sm:text-4xl font-bold tracking-[0.08em] text-[#111111] mb-4">
           共に未来を育む対話を。
         </h1>
-        <p class="text-base text-[#333333] leading-[1.95]">
+        <p class="text-base text-[#333333] leading-[1.95] max-w-2xl mx-auto">
           人材育成や教育への参画を志す方、次代を担う若き挑戦者、あるいは専門領域からの知見を共有いただける方からのご連絡をお待ちしております。
         </p>
       </div>
 
       <div class="border-2 border-[#111111] p-6 sm:p-12">
-      <h2 class="font-serif-jp text-xl sm:text-2xl font-bold tracking-[0.2em] text-center text-[#111111] mb-10 pb-6 border-b border-[#c4c4c4]">
-        お問い合わせフォーム
-      </h2>
+      <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10 pb-6 border-b border-[#c4c4c4]">
+        <p class="text-[13px] tracking-[0.2em] text-[#4d4d4d] uppercase mb-2">CONTACT</p>
+        <h2 class="font-serif-jp text-xl sm:text-2xl font-bold tracking-[0.2em] text-[#111111]">
+          お問い合わせ
+        </h2>
+      </div>
       <form id="contactForm" class="space-y-8">
         <!-- 立場選択（選択時は枠線と文字色のみ変化） -->
         <div>
@@ -527,6 +637,7 @@
         </div>
       </form>
       </div>
+      </div>
     </div>
   </section>
 
@@ -542,10 +653,10 @@
         </p>
       </div>
       <div class="flex flex-wrap gap-6 text-sm tracking-[0.05em] text-[#333333]">
-        <a href="#/" class="hover:text-[#111111]">思考の原点</a>
+        <a href="#/origin" class="hover:text-[#111111]">思考の原点</a>
         <a href="#/domains" class="hover:text-[#111111]">探究領域</a>
         <a href="#/articles" class="hover:text-[#111111]">論考と分析</a>
-        <a href="#/contact" class="hover:text-[#111111]">対話・参画</a>
+        <a href="#/contact" class="hover:text-[#111111]">お問い合わせ</a>
       </div>
     </div>
   </footer>
@@ -556,7 +667,7 @@
       {
         id: 'human-capital-and-national-future',
         title: '利益ではなく「人」を残す——未来の教育と人材への投資',
-        category: '政治・経済',
+        category: '政治 / 経済',
         date: '2026.03.10',
         author: '主宰',
         readTime: '約6分',
@@ -586,7 +697,7 @@
       {
         id: 'first-principles-in-ai-and-mathematics',
         title: 'AI時代における数理的思考と人間の判断軸',
-        category: '科学技術・インフラ・産業',
+        category: '科学技術 / インフラ / 産業',
         date: '2026.02.22',
         author: '主宰',
         readTime: '約5分',
@@ -606,7 +717,7 @@
       {
         id: 'soil-food-security-and-sovereignty',
         title: '国土と食料の安全保障——一次産業の現場から見る国家基盤',
-        category: '科学技術・インフラ・産業',
+        category: '科学技術 / インフラ / 産業',
         date: '2026.01.18',
         author: '主宰',
         readTime: '約7分',
@@ -624,7 +735,7 @@
       {
         id: 'historical-consciousness-and-grand-strategy',
         title: '歴史の縦軸から現代の国際秩序を読み解く',
-        category: '歴史・外交・国際政治',
+        category: '歴史 / 外交 / 国際政治',
         date: '2025.12.05',
         author: '主宰',
         readTime: '約6分',
@@ -664,6 +775,7 @@
       });
 
       document.getElementById('mobileMenu').classList.add('hidden');
+      document.body.classList.remove('is-home', 'home-intro');
 
       if (hash.startsWith('#/article/')) {
         const articleId = decodeURIComponent(hash.replace('#/article/', ''));
@@ -690,9 +802,11 @@
       } else {
         document.getElementById('page-home').classList.remove('hidden');
         setActiveNav('home');
+        document.body.classList.add('is-home', 'home-intro');
       }
 
 window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.updateScene) window.updateScene();
     }
 
     function setActiveNav(navKey) {
@@ -712,7 +826,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
       document.getElementById('page-article-detail').classList.remove('hidden');
     }
 
-    const CATEGORIES = ['政治・経済', '歴史・外交・国際政治', '哲学・宗教', '科学技術・インフラ・産業'];
+    const CATEGORIES = ['政治 / 経済', '歴史 / 外交 / 国際政治', '哲学 / 宗教', '科学技術 / インフラ / 産業'];
     const filterState = { category: 'all', year: 'all', month: 'all' };
 
     function articleYear(article) { return article.date.split('.')[0]; }
@@ -799,18 +913,130 @@ window.scrollTo({ top: 0, behavior: 'instant' });
 
       window.addEventListener('hashchange', renderRoute);
 
-      // スクロールで要素をふわっと表示（画面から外れたら戻し、再度入ると再生）
-      const revealTargets = document.querySelectorAll('.reveal');
+      // ホームの画面切り替え：1回のスクロール操作につき、1画面ずつ進む
+      const sceneEl = document.getElementById('scene');
+      const homePage = document.getElementById('page-home');
+      const layers = Array.from(document.querySelectorAll('.layer'));
+      const wideMq = window.matchMedia('(min-width: 768px) and (min-height: 700px)');
+      let state = 0;
+      let locked = false;
+      let lockTimer = null;
+      let syncTimer = null;
+
+      // 各画面で止まるスクロール位置（画面の高さに対する割合）
+      const positions = () => { const vh = window.innerHeight; return [0, 0.35 * vh, 0.7 * vh]; };
+      const inZone = () => wideMq.matches && !homePage.classList.contains('hidden') && sceneEl.offsetHeight > 0;
+
+      function setState(n) {
+        state = n;
+        sceneEl.dataset.s = String(n);
+        layers.forEach((el, i) => el.classList.toggle('is-active', i === n));
+        // 「人材へ」が消えるまでヘッダーは出さない（3つ目の画面から表示）
+        document.body.classList.toggle('home-intro', n < 2);
+      }
+
+      function lockFor(ms) {
+        locked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => { locked = false; syncFromPosition(); }, ms);
+      }
+
+      function goTo(n) {
+        setState(n);
+        lockFor(1400);
+        window.scrollTo({ top: positions()[n], behavior: 'smooth' });
+      }
+
+      function step(dir) {
+        if (locked) return;
+        const t = state + dir;
+        if (t < 0 || t > 2) return;
+        goTo(t);
+      }
+
+      // その方向のスクロールを、この画面切り替えで処理すべきか（trueなら通常スクロールを止める）
+      function shouldHandle(dir) {
+        const p2 = positions()[2];
+        if (dir > 0) return state < 2 || window.scrollY < p2 - 2;
+        if (dir < 0) return state > 0 && window.scrollY <= p2 + 2;
+        return false;
+      }
+
+      function handleDir(dir, e, strong) {
+        if (!inZone() || !shouldHandle(dir)) return;
+        e.preventDefault();
+        if (strong) step(dir);
+      }
+
+      // スクロールバーのドラッグなどで位置がずれたら、一番近い画面に合わせる
+      function syncFromPosition() {
+        if (!inZone() || locked) return;
+        const pos = positions();
+        const y = window.scrollY;
+        if (y >= pos[2] - 2) { if (state !== 2) setState(2); return; }
+        const n = y < pos[1] / 2 ? 0 : (y < (pos[1] + pos[2]) / 2 ? 1 : 2);
+        if (n !== state) setState(n);
+        if (Math.abs(y - pos[n]) > 2) window.scrollTo({ top: pos[n], behavior: 'smooth' });
+      }
+
+      function updateScene() {
+        if (!sceneEl || sceneEl.offsetHeight === 0) return; // ホームが非表示のとき
+        if (wideMq.matches) {
+          if (!locked && window.scrollY < 5 && state !== 0) setState(0);
+          clearTimeout(syncTimer);
+          syncTimer = setTimeout(syncFromPosition, 180);
+        } else {
+          document.body.classList.toggle('home-intro', !layers[2].classList.contains('is-active'));
+        }
+      }
+      window.updateScene = updateScene;
+      window.addEventListener('scroll', updateScene, { passive: true });
+      window.addEventListener('resize', updateScene);
+      if (wideMq.addEventListener) wideMq.addEventListener('change', () => { setState(0); updateScene(); });
+
+      // ホイール
+      window.addEventListener('wheel', e => {
+        if (e.deltaY === 0) return;
+        handleDir(e.deltaY > 0 ? 1 : -1, e, Math.abs(e.deltaY) > 3);
+      }, { passive: false });
+
+      // キーボード
+      window.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        let dir = 0;
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dir = 1;
+        else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dir = -1;
+        if (dir) handleDir(dir, e, true);
+      });
+
+      // タッチ（スワイプ）
+      let touchY = null;
+      let touchDone = false;
+      window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; touchDone = false; }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (touchY === null) return;
+        const dy = touchY - e.touches[0].clientY;
+        const dir = dy > 0 ? 1 : -1;
+        if (!inZone() || !shouldHandle(dir)) return;
+        e.preventDefault();
+        if (!touchDone && Math.abs(dy) > 24) { touchDone = true; step(dir); }
+      }, { passive: false });
+      window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+
+      // 小さな画面：各画面が表示領域に入ったら文字が現れる
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            entry.target.classList.toggle('is-visible', entry.isIntersecting);
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
-        revealTargets.forEach(el => io.observe(el));
+          if (wideMq.matches) return;
+          entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting));
+          updateScene();
+        }, { threshold: 0.4 });
+        layers.forEach(el => io.observe(el));
       } else {
-        revealTargets.forEach(el => el.classList.add('is-visible'));
+        layers.forEach(el => el.classList.add('is-active'));
       }
+      updateScene();
 
       // 同一ハッシュの再クリックやリンク遷移を確実にハンドリング
       document.querySelectorAll('a[href^="#/"]').forEach(anchor => {
