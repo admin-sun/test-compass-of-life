@@ -110,8 +110,8 @@
     body { padding-top: 4rem; }
     body.is-home { padding-top: 0; }
     #siteHeader { transition: opacity 0.7s ease, transform 0.7s ease; }
-    /* ホームでは、「人材へ」が消えたあとにヘッダーを表示する */
-    body.is-home:not(.home-intro) #siteHeader { transition-delay: 0.5s; }
+    /* ホームでは、「全ての人へ」が消えたあとにヘッダーを表示する */
+    body.is-home:not(.home-intro) #siteHeader { transition-delay: 0.3s; }
     body.is-home.home-intro #siteHeader {
       opacity: 0;
       transform: translateY(-100%);
@@ -931,8 +931,8 @@ window.scrollTo({ top: 0, behavior: 'instant' });
         state = n;
         sceneEl.dataset.s = String(n);
         layers.forEach((el, i) => el.classList.toggle('is-active', i === n));
-        // 「人材へ」が消えるまでヘッダーは出さない（3つ目の画面から表示）
-        document.body.classList.toggle('home-intro', n < 2);
+        // 「全ての人へ」が消えたらヘッダーを表示する（2つ目の画面から）
+        document.body.classList.toggle('home-intro', n < 1);
       }
 
       function lockFor(ms) {
@@ -986,7 +986,7 @@ window.scrollTo({ top: 0, behavior: 'instant' });
           clearTimeout(syncTimer);
           syncTimer = setTimeout(syncFromPosition, 180);
         } else {
-          document.body.classList.toggle('home-intro', !layers[2].classList.contains('is-active'));
+          document.body.classList.toggle('home-intro', layers[0].classList.contains('is-active'));
         }
       }
       window.updateScene = updateScene;
