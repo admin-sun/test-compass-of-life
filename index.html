@@ -196,7 +196,7 @@
     }
     .layer.is-active { opacity: 1; pointer-events: auto; transition: opacity 0.7s ease 0.25s; }
     .layer-inner { opacity: 1; }
-    #layer1 .layer-inner, #layer2 .layer-inner { padding-top: 2rem; }
+    #layer2 .layer-inner { padding-top: 2rem; }
 
     /* 背の低い画面では、メッセージが収まるよう少し詰める */
     @media (max-height: 700px) {
@@ -273,6 +273,10 @@
             <h2 class="font-serif-jp text-[clamp(1.2rem,5.9vw,3rem)] font-bold leading-[1.35] tracking-[0.1em] text-[#111111] whitespace-nowrap">
               日本の未来を担う人材へ
             </h2>
+            <!-- 「全ての人へ」の画面と同じ高さにそろえるための見えない行 -->
+            <p class="invisible text-xs sm:text-base tracking-[0.04em] mt-5 sm:mt-6" aria-hidden="true">
+              Nippon Alliance for Grand Strategy and Education
+            </p>
           </div>
         </section>
 
@@ -284,7 +288,7 @@
                 人を育て、未来を育む。
               </h2>
               <p class="rise font-serif-jp text-base sm:text-xl font-medium leading-[1.8] tracking-[0.08em] text-[#4d4d4d] mt-4 mb-6 sm:mt-5 sm:mb-10" style="--d:0.5s">
-                未来を創るのは、人の力である。
+                未来を創るのは、人そのものである。
               </p>
               <div class="max-w-2xl space-y-4 sm:space-y-6 text-sm sm:text-base leading-[1.9] sm:leading-[2.1] tracking-[0.04em] text-[#555555]">
                 <p class="rise" style="--d:0.7s">
